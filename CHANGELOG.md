@@ -30,3 +30,5 @@ First versioned state of the repository.
 - Draft self-scan rounds in `self-scan.yaml`: the round and the stop condition.
 - Self-scan round 1: initial allow rules in `rules.yaml`, LLM review verdicts in
   `verdicts.yaml`, and rewritten prose and configuration comments.
+- Self-scan round 2: rewritten code identifiers, docstrings, comments, error
+  messages, and shell scripts; pruned obsolete verdicts and rules.

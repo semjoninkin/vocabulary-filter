@@ -62,22 +62,22 @@ def excluded_directories(include_filter: bool = False) -> tuple[Path, ...]:
     By default the whole filter directory is skipped. With include_filter, the
     filter directory is scanned, except its data directories.
     """
-    tool = tool_directory()
+    filter_dir = tool_directory()
     if not include_filter:
-        return (tool,)
-    return tuple(tool / name for name in SELF_SCAN_EXCLUDED_DIRECTORIES)
+        return (filter_dir,)
+    return tuple(filter_dir / name for name in SELF_SCAN_EXCLUDED_DIRECTORIES)
 
 
 def excluded_files(include_filter: bool = False) -> frozenset[Path]:
     """Return the files that discovery skips; only the self-scan skips files."""
     if not include_filter:
         return frozenset()
-    tool = tool_directory()
-    return frozenset((tool / name).resolve() for name in SELF_SCAN_EXCLUDED_FILES)
+    filter_dir = tool_directory()
+    return frozenset((filter_dir / name).resolve() for name in SELF_SCAN_EXCLUDED_FILES)
 
 
 def find_markdown_files(root: Path, include_filter: bool = False) -> list[Path]:
-    """Return sorted Markdown files under root, excluding .git and this tool.
+    """Return sorted Markdown files under root, excluding .git and this filter.
 
     The directory containing this script is excluded, including its fixtures.
     When the fixtures directory itself is the root, its Markdown files are
@@ -196,7 +196,7 @@ def route_all_to_review(hits: list[dict[str, Any]]) -> None:
     types are routed the same way. Hits that are already needs_review keep
     that status. Recorded reviews are applied afterwards, so they can still
     turn a routed hit into reviewed. The status value flagged stays in the
-    schema for later use.
+    schema for future stages.
     """
     for hit in hits:
         if hit["status"] == "flagged":
@@ -217,12 +217,12 @@ def apply_reviews(hits: list[dict[str, Any]], reviews: list[Review]) -> None:
 
 
 def without_soft_output(files: list[Path], output: Path) -> list[Path]:
-    """Exclude the command's own output report from soft scanning."""
-    target = Path(output).resolve()
+    """Exclude the output report written by the command from soft scanning."""
+    output_path = Path(output).resolve()
     return [
         path
         for path in files
-        if not (detect_file_type(path) is None and path.resolve() == target)
+        if not (detect_file_type(path) is None and path.resolve() == output_path)
     ]
 
 

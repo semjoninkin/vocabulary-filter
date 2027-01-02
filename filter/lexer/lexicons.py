@@ -139,9 +139,9 @@ def ensure_download(spec: LexiconSpec, cache_dir: Path) -> Path:
         raise LexiconError(f"{spec.id}: manifest has no URL or checksum")
     cache_dir = Path(cache_dir)
     cache_dir.mkdir(parents=True, exist_ok=True)
-    target = cache_dir / f"{spec.id}-{spec.sha256[:16]}-{spec.filename}"
-    if target.exists() and sha256_of(target) == spec.sha256:
-        return target
+    cached_path = cache_dir / f"{spec.id}-{spec.sha256[:16]}-{spec.filename}"
+    if cached_path.exists() and sha256_of(cached_path) == spec.sha256:
+        return cached_path
     data = fetch(spec.url)
     actual = hashlib.sha256(data).hexdigest()
     if actual != spec.sha256:
@@ -149,10 +149,10 @@ def ensure_download(spec: LexiconSpec, cache_dir: Path) -> Path:
             f"{spec.id}: checksum mismatch for {spec.url}: "
             f"expected {spec.sha256}, got {actual} ({len(data)} bytes)"
         )
-    temporary = target.with_suffix(target.suffix + ".part")
+    temporary = cached_path.with_suffix(cached_path.suffix + ".part")
     temporary.write_bytes(data)
-    temporary.replace(target)
-    return target
+    temporary.replace(cached_path)
+    return cached_path
 
 
 def decode_text(data: bytes) -> str:
@@ -258,7 +258,7 @@ def parse_mfd(text: str) -> Lexicon:
         for code in cells[1:]:
             name = names.get(code)
             if name is None:
-                raise LexiconError(f"MFD word {word!r} uses unknown category {code!r}")
+                raise LexiconError(f"MFD word {word!r} references unknown category {code!r}")
             foundation, _, polarity = name.partition(".")
             tag = {"category": name, "foundation": foundation, "polarity": polarity or None}
             if tag not in tags:

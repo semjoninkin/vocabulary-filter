@@ -30,12 +30,12 @@ def entries() -> list[lexicon_filter.WordEntry]:
 @pytest.fixture
 def soft_copy(tmp_path: Path) -> Path:
     """Copy fixture inputs without the expected-results file, which is also unsupported."""
-    target = tmp_path / "input"
-    target.mkdir()
+    input_dir = tmp_path / "input"
+    input_dir.mkdir()
     for path in SOFT.iterdir():
         if path.name != "expected.json":
-            shutil.copyfile(path, target / path.name)
-    return target
+            shutil.copyfile(path, input_dir / path.name)
+    return input_dir
 
 
 def test_soft_fixtures_match_expected(

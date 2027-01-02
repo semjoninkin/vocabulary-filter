@@ -60,7 +60,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         action="append",
         default=[],
         metavar="ID=PATH",
-        help="Use a local lexicon file for ID instead of downloading (tests).",
+        help="Read a local lexicon file for ID instead of downloading (tests).",
     )
     return parser.parse_args(argv)
 

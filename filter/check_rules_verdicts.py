@@ -7,7 +7,7 @@ repository root that the verdicts refer to.
 Output: exit status 0 when both lists are empty, with the message
 "no entries, nothing to validate", or when every entry passes the strict
 checks. Otherwise exit status 1 with one message per problem.
-The schema checks are those of the filter's own loaders: unique rule ids,
+The schema checks come from the filter loaders: unique rule ids,
 known fields and values, and terms that are entries of words.yaml. In
 addition, the file of every verdict exists under the repository root, and
 every verdict matches at least one hit of a fresh self-scan word report
@@ -73,10 +73,10 @@ def check_verdict_targets(root: Path, verdicts: list, hits: list[dict]) -> list[
     for index, verdict in enumerate(verdicts, start=1):
         where = f"verdict {index} ({verdict.term})"
         if verdict.file is not None:
-            target = Path(verdict.file)
-            if target.is_absolute() or ".." in target.parts:
+            verdict_path = Path(verdict.file)
+            if verdict_path.is_absolute() or ".." in verdict_path.parts:
                 problems.append(f"{where}: file {verdict.file!r} is not relative to the repository root")
-            elif not (root / target).is_file():
+            elif not (root / verdict_path).is_file():
                 problems.append(f"{where}: file {verdict.file!r} does not exist")
                 continue
         if not any(verdict.matches(hit) for hit in hits):

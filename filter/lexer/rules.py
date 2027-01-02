@@ -81,7 +81,7 @@ def load_rules(path: Path, terms: set[str]) -> list[Rule]:
     if items is None:
         items = []
     if not isinstance(items, list):
-        raise ValueError(f"{path}: rules must be a list")
+        raise ValueError(f"{path}: expected a list for rules")
 
     rules: list[Rule] = []
     seen: set[str] = set()

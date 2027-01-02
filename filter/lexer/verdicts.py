@@ -68,7 +68,7 @@ def load_verdicts(path: Path, terms: set[str]) -> list[Verdict]:
     if items is None:
         items = []
     if not isinstance(items, list):
-        raise ValueError(f"{path}: verdicts must be a list")
+        raise ValueError(f"{path}: expected a list for verdicts")
 
     verdicts: list[Verdict] = []
     for index, item in enumerate(items, start=1):
@@ -135,10 +135,10 @@ def matching_verdict(hit: dict, verdicts: list[Verdict]) -> Verdict | None:
     A verdict with more scope fields is more specific. Among equally specific
     verdicts, the later one in the file wins.
     """
-    chosen: Verdict | None = None
+    selected: Verdict | None = None
     for verdict in verdicts:
         if not verdict.matches(hit):
             continue
-        if chosen is None or verdict.specificity >= chosen.specificity:
-            chosen = verdict
-    return chosen
+        if selected is None or verdict.specificity >= selected.specificity:
+            selected = verdict
+    return selected

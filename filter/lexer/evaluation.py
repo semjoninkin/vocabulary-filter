@@ -54,7 +54,7 @@ def asserted_hits(hits: list[dict[str, Any]], term: str, view: str) -> list[dict
 
 
 def evaluate_item(item: dict[str, Any], entries: list[WordEntry]) -> dict[str, Any]:
-    """Match one gold sentence and record the hits for its target term."""
+    """Match one gold sentence and record the hits for its tested term."""
     hits = match_text(item["text"], entries, item["id"])
     term_hits = [hit for hit in hits if hit["term"] == item["term"]]
     return {

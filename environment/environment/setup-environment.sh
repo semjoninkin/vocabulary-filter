@@ -137,9 +137,9 @@ if [ -z "${PKG_MGR}" ]; then
 fi
 
 env_exists() {
-  "${PKG_MGR}" env list | awk -v target="${ENV_NAME}" '
+  "${PKG_MGR}" env list | awk -v env_name="${ENV_NAME}" '
     /^[[:space:]]*#/ || /^[[:space:]]*$/ { next }
-    $1 == target { found = 1 }
+    $1 == env_name { found = 1 }
     END { exit(found ? 0 : 1) }
   '
 }

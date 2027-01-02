@@ -155,11 +155,3 @@ rules:
     reason: Required GitHub branch protection check name.
     source: DHARMA.md
 
-  - id: ci-version-schema-message
-    term: must
-    scope: config
-    before: 'VERSION\s+$'
-    after: '^\s+contain exactly one line'
-    decision: allow
-    reason: CI SemVer schema validation error message.
-    source: DHARMA.md

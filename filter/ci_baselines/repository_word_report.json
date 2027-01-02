@@ -16,23 +16,23 @@
     "DHARMA.md": 0,
     "README.md": 133,
     "SOURCES.md": 12,
-    "environment/README.md": 0,
+    "environment/README.md": 5,
     "environment/environment/tests/README.md": 0,
-    "environment/environment-cuda/README.md": 0,
+    "environment/environment-cuda/README.md": 2,
     "environment/environment-cuda/tests/README.md": 0,
     "environment/environment-metal/README.md": 0,
     "environment/environment-metal/tests/README.md": 0
   },
-  "hit_count": 145,
+  "hit_count": 152,
   "counts_by_status": {
     "flagged": 0,
-    "needs_review": 145,
+    "needs_review": 152,
     "reviewed": 0
   },
   "counts_by_match_type": {
     "exact": 125,
     "lemma": 5,
-    "stem": 15
+    "stem": 22
   },
   "notes": [
     "README.md describes technical senses in the keep field and assigns the distinction between technical and other senses to review, but it defines no automatic rule for that distinction. Matches for entries with a keep field are therefore marked needs_review.",
@@ -40,9 +40,9 @@
   ],
   "counts_by_context": {
     "text": 143,
-    "code_block": 0,
-    "inline_code": 1,
-    "link": 1,
+    "code_block": 2,
+    "inline_code": 3,
+    "link": 4,
     "heading": 0,
     "code_file": 0,
     "import": 0
@@ -1932,6 +1932,104 @@
       "match_type": "exact",
       "decision": null,
       "review_note": null
+    },
+    {
+      "file": "environment/README.md",
+      "line": 21,
+      "term": "tool",
+      "category": "instrumentality",
+      "matched": "tools",
+      "status": "needs_review",
+      "keep": null,
+      "context": "code_block",
+      "match_type": "stem",
+      "decision": null,
+      "review_note": null,
+      "verified": true
+    },
+    {
+      "file": "environment/README.md",
+      "line": 136,
+      "term": "tool",
+      "category": "instrumentality",
+      "matched": "tools",
+      "status": "needs_review",
+      "keep": null,
+      "context": "inline_code",
+      "match_type": "stem",
+      "decision": null,
+      "review_note": null,
+      "verified": true
+    },
+    {
+      "file": "environment/README.md",
+      "line": 136,
+      "term": "tool",
+      "category": "instrumentality",
+      "matched": "tools",
+      "status": "needs_review",
+      "keep": null,
+      "context": "link",
+      "match_type": "stem",
+      "decision": null,
+      "review_note": null,
+      "verified": true
+    },
+    {
+      "file": "environment/README.md",
+      "line": 136,
+      "term": "tool",
+      "category": "instrumentality",
+      "matched": "tools",
+      "status": "needs_review",
+      "keep": null,
+      "context": "inline_code",
+      "match_type": "stem",
+      "decision": null,
+      "review_note": null,
+      "verified": true
+    },
+    {
+      "file": "environment/README.md",
+      "line": 140,
+      "term": "tool",
+      "category": "instrumentality",
+      "matched": "tools",
+      "status": "needs_review",
+      "keep": null,
+      "context": "code_block",
+      "match_type": "stem",
+      "decision": null,
+      "review_note": null,
+      "verified": true
+    },
+    {
+      "file": "environment/environment-cuda/README.md",
+      "line": 13,
+      "term": "tool",
+      "category": "instrumentality",
+      "matched": "tools",
+      "status": "needs_review",
+      "keep": null,
+      "context": "link",
+      "match_type": "stem",
+      "decision": null,
+      "review_note": null,
+      "verified": true
+    },
+    {
+      "file": "environment/environment-cuda/README.md",
+      "line": 13,
+      "term": "tool",
+      "category": "instrumentality",
+      "matched": "tools",
+      "status": "needs_review",
+      "keep": null,
+      "context": "link",
+      "match_type": "stem",
+      "decision": null,
+      "review_note": null,
+      "verified": true
     }
   ],
   "rejected": [
@@ -2164,159 +2262,6 @@
         "rules": [
           "statistical-control-fdr"
         ]
-      }
-    },
-    {
-      "file": "environment/README.md",
-      "line": 21,
-      "term": "tool",
-      "category": "instrumentality",
-      "matched": "tools",
-      "status": "needs_review",
-      "keep": null,
-      "context": "code_block",
-      "match_type": "stem",
-      "file_type": "markdown",
-      "decision": null,
-      "review_note": null,
-      "rejection": {
-        "by": "verdict",
-        "reason": "Reference to repository script filenames in documentation.",
-        "source": "llm-review"
-      }
-    },
-    {
-      "file": "environment/README.md",
-      "line": 136,
-      "term": "tool",
-      "category": "instrumentality",
-      "matched": "tools",
-      "status": "needs_review",
-      "keep": null,
-      "context": "inline_code",
-      "match_type": "stem",
-      "file_type": "markdown",
-      "decision": null,
-      "review_note": null,
-      "rejection": {
-        "by": "verdict",
-        "reason": "Reference to repository script filenames in documentation.",
-        "source": "llm-review"
-      }
-    },
-    {
-      "file": "environment/README.md",
-      "line": 136,
-      "term": "tool",
-      "category": "instrumentality",
-      "matched": "tools",
-      "status": "needs_review",
-      "keep": null,
-      "context": "link",
-      "match_type": "stem",
-      "file_type": "markdown",
-      "decision": null,
-      "review_note": null,
-      "rejection": {
-        "by": "verdict",
-        "reason": "Reference to repository script filenames in documentation.",
-        "source": "llm-review"
-      }
-    },
-    {
-      "file": "environment/README.md",
-      "line": 136,
-      "term": "tool",
-      "category": "instrumentality",
-      "matched": "tools",
-      "status": "needs_review",
-      "keep": null,
-      "context": "inline_code",
-      "match_type": "stem",
-      "file_type": "markdown",
-      "decision": null,
-      "review_note": null,
-      "rejection": {
-        "by": "verdict",
-        "reason": "Reference to repository script filenames in documentation.",
-        "source": "llm-review"
-      }
-    },
-    {
-      "file": "environment/README.md",
-      "line": 140,
-      "term": "tool",
-      "category": "instrumentality",
-      "matched": "tools",
-      "status": "needs_review",
-      "keep": null,
-      "context": "code_block",
-      "match_type": "stem",
-      "file_type": "markdown",
-      "decision": null,
-      "review_note": null,
-      "rejection": {
-        "by": "verdict",
-        "reason": "Reference to repository script filenames in documentation.",
-        "source": "llm-review"
-      }
-    },
-    {
-      "file": "environment/environment-cuda/README.md",
-      "line": 13,
-      "term": "tool",
-      "category": "instrumentality",
-      "matched": "tools",
-      "status": "needs_review",
-      "keep": null,
-      "context": "link",
-      "match_type": "stem",
-      "file_type": "markdown",
-      "decision": null,
-      "review_note": null,
-      "rejection": {
-        "by": "verdict",
-        "reason": "Reference to repository script filename in documentation.",
-        "source": "llm-review"
-      }
-    },
-    {
-      "file": "environment/environment-cuda/README.md",
-      "line": 13,
-      "term": "tool",
-      "category": "instrumentality",
-      "matched": "tools",
-      "status": "needs_review",
-      "keep": null,
-      "context": "link",
-      "match_type": "stem",
-      "file_type": "markdown",
-      "decision": null,
-      "review_note": null,
-      "rejection": {
-        "by": "verdict",
-        "reason": "Reference to repository script filename in documentation.",
-        "source": "llm-review"
-      }
-    },
-    {
-      "file": "environment/environment-cuda/install-gpu-tools.sh",
-      "line": null,
-      "term": "tool",
-      "category": "instrumentality",
-      "matched": "tools",
-      "status": "needs_review",
-      "keep": null,
-      "context": "path",
-      "match_type": "lemma",
-      "path_type": "file",
-      "file_type": "shell",
-      "decision": null,
-      "review_note": null,
-      "rejection": {
-        "by": "verdict",
-        "reason": "Script filename, usage text, and smoke-test output for GPU diagnostics.",
-        "source": "llm-review"
       }
     }
   ]

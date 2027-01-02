@@ -3,7 +3,7 @@
 
 Input: the scan root and excluded directories.
 Output: relative path components with positions. Each directory and file
-appears under its own name only; the scan root itself is not included.
+appears under a single relative name; the scan root is not included.
 Contents are not read. Depends only on the standard library and Git, when
 the scan root is inside a Git working tree.
 """
@@ -107,8 +107,8 @@ def fallback_ignored(root: Path, path: Path, is_dir: bool) -> bool:
                 continue
             anchored = pattern.startswith("/") or "/" in pattern
             pattern = pattern.lstrip("/")
-            target = relative if anchored else path.name
-            if fnmatch.fnmatchcase(target, pattern):
+            candidate = relative if anchored else path.name
+            if fnmatch.fnmatchcase(candidate, pattern):
                 ignored = not negate
     return ignored
 

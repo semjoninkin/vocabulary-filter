@@ -67,7 +67,7 @@ PACKAGES=(
   ninja-build
 )
 
-TOOLS=(
+PROGRAMS=(
   gcc
   g++
   clang
@@ -82,7 +82,7 @@ printf 'Host OS: %s (ID=%s)\n' "${OS_PRETTY:-Debian}" "${OS_ID}"
 
 if [ "${DRY_RUN}" -eq 1 ]; then
   printf 'Mode: DRY-RUN (no system changes will be made)\n\n'
-  printf 'Target apt packages:\n'
+  printf 'Selected apt packages:\n'
   for pkg in "${PACKAGES[@]}"; do
     if dpkg-query -W -f='${Status}\n' "${pkg}" 2>/dev/null | grep -q '^install ok installed$'; then
       printf '  [INSTALLED] %s\n' "${pkg}"
@@ -105,24 +105,24 @@ sudo apt-get install -y "${PACKAGES[@]}"
 # 3. Smoke test: check --version and exit code for every program
 printf '\n=== Toolchain smoke test ===\n'
 FAILURES=0
-for tool in "${TOOLS[@]}"; do
-  if ! command -v "${tool}" >/dev/null 2>&1; then
-    printf '[FAIL] %-12s not found in PATH\n' "${tool}"
+for program in "${PROGRAMS[@]}"; do
+  if ! command -v "${program}" >/dev/null 2>&1; then
+    printf '[FAIL] %-12s not found in PATH\n' "${program}"
     FAILURES=$((FAILURES + 1))
     continue
   fi
-  if version_line="$("${tool}" --version 2>&1 | head -n 1)"; then
-    printf '[OK]   %-12s %s\n' "${tool}" "${version_line}"
+  if version_line="$("${program}" --version 2>&1 | head -n 1)"; then
+    printf '[OK]   %-12s %s\n' "${program}" "${version_line}"
   else
     rc=$?
-    printf '[FAIL] %-12s --version exited with code %d\n' "${tool}" "${rc}"
+    printf '[FAIL] %-12s --version exited with code %d\n' "${program}" "${rc}"
     FAILURES=$((FAILURES + 1))
   fi
 done
 
 if [ "${FAILURES}" -gt 0 ]; then
-  printf '\nSmoke test failed: %d tool(s) reported errors.\n' "${FAILURES}" >&2
+  printf '\nSmoke test failed: %d program(s) reported errors.\n' "${FAILURES}" >&2
   exit 1
 fi
 
-printf '\nSmoke test passed: all %d tools verified.\n' "${#TOOLS[@]}"
+printf '\nSmoke test passed: all %d programs verified.\n' "${#PROGRAMS[@]}"

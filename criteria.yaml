@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: CC0-1.0
+# Draft proposal, pending agreement.
+# Criteria for classifying the hits of the repository self-scan (see DHARMA.md).
+# This file is documentation only: the filter and CI do not read or enforce it.
+# Verdicts are produced by an LLM review, as described in DHARMA.md.
+
+status: draft
+
+buckets:
+  noise:
+    description: >-
+      False matches, such as technical senses, identifiers, or lemma artefacts
+      like "id" mapped to "I", and "executable" or "target" in scripts.
+    resolution: A false_positive verdict or an allow rule in rules.yaml.
+    verdict: false_positive
+    mapping: >-
+      The verification pass moves the hit to rejected for a false_positive
+      verdict, or for an allow decision of cleanup_after when no confirmed
+      verdict applies.
+
+  expected:
+    description: >-
+      Intended mentions of flagged words, such as the word lists themselves,
+      documentation examples of the words, quotations, and source titles.
+    resolution: A verdict marking an intended mention; the text stays unchanged.
+    verdict: null
+    mapping: >-
+      No existing verdict value marks an intended mention. The current values
+      are false_positive and confirmed.
+
+  bug:
+    description: Real wording that the filter exists to catch.
+    resolution: A confirmed verdict, followed by rewriting the text.
+    verdict: confirmed
+    mapping: >-
+      The verification pass keeps the hit in the report and marks it
+      verified. The bug remains open until the text is rewritten.
+
+clean:
+  status: draft
+  definition: >-
+    Every hit of the self-scan is in exactly one bucket, and no bug stays open.
+  conditions:
+    - Every reported hit, including hits moved to rejected, has exactly one recorded classification.
+    - Unresolved hits and hits assigned to more than one bucket prevent a clean result.
+    - A bug is closed only after the text is rewritten and a new scan no longer reports it.
+
+open_questions:
+  - Which verdict value marks an intended mention for expected, and does such a hit move to rejected or stay in the report? A new value would also change the verdict values named in DHARMA.md.
+  - Where is the bucket of each hit stored? Verdict entries currently reject unknown fields, and a false_positive verdict carries no separate bucket.
+  - How are unclassified hits, overlapping classifications, and conflicts between a false_positive verdict and a deny rule handled?
+  - Are verdicts removed together with the rewritten text, given that the Rules and Verdicts check rejects verdicts that match no current hit?

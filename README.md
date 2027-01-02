@@ -165,6 +165,14 @@ The run itself is small: a few hundred thousand words take minutes, at most abou
 - [filter/](filter/README.md): the filter code, tests and CI baselines.
 - [environment/](environment/README.md): Conda environments for CPU, CUDA, and Metal, and the Docker images.
 
+## Self-scan criteria
+
+[criteria.yaml](criteria.yaml) is a draft proposal, pending agreement, for the
+self-scan release criterion. It classifies hits into three buckets: noise
+(false matches), expected (intended mentions of flagged words), and bug
+(wording that requires rewriting). The draft definition of clean requires
+every hit to be in exactly one bucket and no bug to remain open.
+
 ## Versioning
 
 This project follows [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html). [VERSION](VERSION) is the single source of the current version, and [CHANGELOG.md](CHANGELOG.md) records the changes for each version. A release is tagged `vX.Y.Z` on `main` after staging is merged into `main`. While the major version is 0, the interface may still change.

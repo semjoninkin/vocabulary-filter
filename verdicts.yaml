@@ -11,4 +11,27 @@
 #     line: optional line number of the hit
 #     context: optional hit context, for example text, code_block, or path
 # A verdict without file, line, and context applies to every hit of the term.
+#
+# Draft examples for the buckets in criteria.yaml (pending agreement).
+# These are illustrations only and are not active verdicts.
+#
+# false_positive:
+#   - term: "I"
+#     verdict: false_positive
+#     reason: The identifier "id" was lemmatized to "I".
+#     source: llm-review
+#     date: 2027-01-02
+#     file: example-config.yaml
+#     line: 3
+#
+# expected: neither a bucket nor a verdict; an automatic statistical flag (see criteria.yaml).
+#
+# violation:
+#   - term: must
+#     verdict: confirmed
+#     reason: The sentence gives a command to the reader; the text is to be rewritten.
+#     source: llm-review
+#     date: 2027-01-02
+#     file: example-docs.md
+#     line: 8
 verdicts: []

@@ -347,6 +347,68 @@ jobs:
           path: ${{ runner.temp }}/soft-self-scan/
           if-no-files-found: error
 
+      - name: Report self-scan of the repository and filter directory
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/self-scan"
+          report="$RUNNER_TEMP/self-scan/self-scan-report.json"
+          python filter/lexicon_filter.py --repo-root . --words words.yaml \
+            --include-code --include-config --include-filter --match-words --out "$report" \
+            > "$RUNNER_TEMP/self-scan/scan-log.txt"
+          python - "$report" "$RUNNER_TEMP/self-scan/summary.json" <<'PY'
+          import json
+          import sys
+          from collections import Counter
+          from pathlib import Path
+
+          report = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          hits = report["hits"]
+
+
+          def group(hit):
+              file_type = hit["file_type"]
+              if file_type == "markdown":
+                  return "prose"
+              if file_type == "python":
+                  return "code"
+              if file_type in ("yaml", "shell", "dockerfile"):
+                  return "config"
+              return file_type
+
+
+          by_file = Counter(hit["file"] for hit in hits)
+          summary = {
+              "scanned_files": len(report["files"]),
+              "hit_count": report["hit_count"],
+              "hits_by_group": dict(sorted(Counter(group(hit) for hit in hits).items())),
+              "hits_by_file_type": dict(
+                  sorted(Counter(hit["file_type"] for hit in hits).items())
+              ),
+              "hits_by_context": dict(sorted(Counter(hit["context"] for hit in hits).items())),
+              "hits_inside_filter": sum(
+                  1 for hit in hits if hit["file"].startswith("filter/")
+              ),
+              "hits_by_file": dict(
+                  sorted(by_file.items(), key=lambda item: (-item[1], item[0]))
+              ),
+          }
+          text = json.dumps(summary, indent=2, ensure_ascii=False)
+          Path(sys.argv[2]).write_text(text + chr(10), encoding="utf-8")
+          print(f"Self-scan hits: {summary['hit_count']}")
+          for name, count in summary["hits_by_group"].items():
+              print(f"  {name}: {count}")
+          print(f"  inside filter/: {summary['hits_inside_filter']}")
+          print(text)
+          PY
+
+      - name: Upload self-scan report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: repository-self-scan
+          path: ${{ runner.temp }}/self-scan/
+          if-no-files-found: error
+
       - name: Evaluate gold corpus
         run: |
           set -euo pipefail

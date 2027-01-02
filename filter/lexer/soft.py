@@ -20,7 +20,11 @@ SOFT_WARNING = (
 )
 
 
-def find_soft_files(root: Path, excluded_directories: tuple[Path, ...] = ()) -> list[Path]:
+def find_soft_files(
+    root: Path,
+    excluded_directories: tuple[Path, ...] = (),
+    excluded_file_paths: frozenset[Path] = frozenset(),
+) -> list[Path]:
     """Return sorted files without a formally supported type."""
     root = Path(root)
     excluded = {Path(directory).resolve() for directory in excluded_directories}
@@ -48,6 +52,8 @@ def find_soft_files(root: Path, excluded_directories: tuple[Path, ...] = ()) -> 
         for name in files:
             path = directory / name
             if detect_file_type(name) is not None or ignored(path, False):
+                continue
+            if path.resolve() in excluded_file_paths:
                 continue
             # Do not follow file links out of the scan root in soft mode.
             if path.is_symlink():

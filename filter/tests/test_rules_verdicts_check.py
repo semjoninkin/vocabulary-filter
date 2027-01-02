@@ -116,7 +116,11 @@ def test_valid_rules_and_verdicts_pass(tmp_path: Path) -> None:
             "verdicts:" + NL + verdict(scope="    context: code_block" + NL),
             "no current hit matches",
         ),
-        ("rules: []" + NL, "verdicts:" + NL + verdict(term="resource"), "no current hit matches"),
+        (
+            "rules: []" + NL,
+            "verdicts:" + NL + verdict(term="resource", scope="    file: notes.md" + NL),
+            "no current hit matches",
+        ),
     ],
 )
 def test_invalid_entries_fail(
@@ -142,3 +146,37 @@ def test_verdict_without_source_fails(
     )
     assert check(make_repo(tmp_path, verdicts=body)) == 1
     assert "source" in capsys.readouterr().err
+
+
+def test_verdict_on_code_config_and_filter_hits_passes(tmp_path: Path) -> None:
+    root = make_repo(
+        tmp_path,
+        verdicts=(
+            "verdicts:" + NL
+            + verdict(scope="    file: tool.py" + NL)
+            + verdict(scope="    file: settings.yaml" + NL)
+            + verdict(scope="    file: filter/module.py" + NL)
+        ),
+    )
+    (root / "tool.py").write_text("use = 1" + NL, encoding="utf-8")
+    (root / "settings.yaml").write_text("name: use" + NL, encoding="utf-8")
+    (root / "filter").mkdir()
+    (root / "filter" / "module.py").write_text("use = 1" + NL, encoding="utf-8")
+    assert check(root) == 0
+
+
+def test_verdict_on_repository_fixture_data_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Fixture data of the filter directory stays outside the self-scan report."""
+    verdicts = tmp_path / "verdicts.yaml"
+    verdicts.write_text(
+        "verdicts:" + NL
+        + verdict(scope="    file: filter/fixtures/positive/positive.md" + NL),
+        encoding="utf-8",
+    )
+    result = check_rules_verdicts.main(
+        ["--repo-root", str(REPO_ROOT), "--verdicts", str(verdicts)]
+    )
+    assert result == 1
+    assert "no current hit matches" in capsys.readouterr().err

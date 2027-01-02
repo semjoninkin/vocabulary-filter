@@ -83,7 +83,7 @@ def test_false_positive() -> None:
 def test_repository_itself(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    """The repository scan has the expected structure and excludes filter/."""
+    """The default repository scan has the expected structure and excludes filter/."""
     entries = lexicon_filter.load_words(REPO_ROOT / "words.yaml")
     output = Path(os.environ.get("FILTER_TEST_REPORT", str(tmp_path / "report.json")))
     monkeypatch.chdir(REPO_ROOT)

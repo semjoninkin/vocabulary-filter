@@ -286,6 +286,44 @@ line gives it `create_transformers_scorer` from `filter/lexer/inference.py`,
 which creates a transformers text-classification pipeline on CPU for each
 pass. Tests give it a synthetic scorer.
 
+## Self-scan of the filter directory
+
+By default the scan excludes the `filter/` directory, including its code,
+documentation, fixtures, and baselines. The option `--include-filter` opts in
+to scanning `filter/` itself, so that the filter can check its own repository.
+It combines with `--include-code`, `--include-config`, and `--include-soft`,
+and works with `--dry-run` and `--match-words`. Reported paths stay relative to
+the repository root.
+
+```bash
+python filter/lexicon_filter.py --repo-root . --words words.yaml \
+  --include-code --include-config --include-filter --match-words \
+  --out self_scan_report.json
+```
+
+With `--include-filter`, the self-scan covers the filter's own code and
+documentation: Python files, `filter/README.md`, shell scripts, and YAML
+configuration, according to the file-type options. It leaves out the data that
+contains flagged words by design:
+
+- `filter/fixtures/`, the test fixtures, including the code fixtures and the
+  gold corpus;
+- `filter/ci_baselines/`, the JSON baselines, which record reported hits;
+- `filter/reviews.yaml`, the review baseline, which records the terms of
+  reviewed hits.
+
+`filter/lexicons.yaml` is a manifest of external dictionaries rather than a
+list of terms, so the self-scan includes it. The excluded directories and the
+excluded file are also left out of the scan of directory and file names.
+Without `--include-filter`, the scan behaves as before.
+
+CI runs this self-scan in a report-only step and uploads the report
+and a summary of hits by file type and by file as the
+`repository-self-scan` artifact. The report is not compared with a
+baseline, and hits do not fail CI. The separate **Rules and Verdicts** check
+matches verdict targets against the same self-scan, so verdicts can
+refer to hits in Markdown, code, configuration, and `filter/`.
+
 ## Python source
 
 Python files are scanned only when `--include-code` is given. In a `*.py`

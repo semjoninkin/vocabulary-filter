@@ -22,3 +22,6 @@ First versioned state of the repository.
   inside the container.
 - Repository settings applied by `.github/repo-settings.sh`: protection for
   staging and main, required checks, and merge methods.
+- Opt-in self-scan of the `filter/` directory (`--include-filter`) with a
+  report-only self-scan in CI; the rules and verdicts check covers
+  code, configuration, and `filter/`.

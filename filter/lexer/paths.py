@@ -114,7 +114,9 @@ def fallback_ignored(root: Path, path: Path, is_dir: bool) -> bool:
 
 
 def find_path_components(
-    root: Path, excluded_directories: tuple[Path, ...] = ()
+    root: Path,
+    excluded_directories: tuple[Path, ...] = (),
+    excluded_file_paths: frozenset[Path] = frozenset(),
 ) -> list[PathComponent]:
     """Discover file and directory names and split each name into words."""
     root = Path(root)
@@ -144,7 +146,7 @@ def find_path_components(
             found.append((directory / name, "directory"))
         for name in sorted(files):
             path = directory / name
-            if not ignored(path, False):
+            if not ignored(path, False) and path.resolve() not in excluded_file_paths:
                 found.append((path, "file"))
 
     components: list[PathComponent] = []

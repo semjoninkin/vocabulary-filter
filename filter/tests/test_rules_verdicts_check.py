@@ -2,7 +2,7 @@
 """Tests for the strict check of rules.yaml and verdicts.yaml.
 
 The repository files are checked as they are, empty or populated. The strict
-checks use temporary copies of the repository with synthetic entries.
+checks run on temporary copies of the repository with synthetic entries.
 """
 
 from __future__ import annotations

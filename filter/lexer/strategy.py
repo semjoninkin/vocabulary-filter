@@ -8,7 +8,7 @@ Output: the hits with the recorded outcomes of the passes that ran, and the
 hits that the verification pass moved out of the candidate list.
 Pass is the common interface. Each kind has one implementation, and KINDS
 maps kinds to implementations. The same kind may be declared more than once
-under distinct names. The order of execution comes only from the order
+under distinct names. The run order comes only from the order
 numbers in passes.yaml.
 Depends on definitions, rules, passes, and verdicts.
 """
@@ -66,7 +66,7 @@ class DictionaryPass(Pass):
     """Dictionary scoring with the external dictionaries.
 
     The scoring runs as the separate command filter/score_dictionaries.py and
-    writes its own files, so this pass does not change the word report.
+    writes separate output files, so this pass does not change the word report.
     """
 
     def apply(self, hits: list[dict[str, Any]], context: PassContext) -> None:

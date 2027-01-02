@@ -30,7 +30,7 @@ def load_stoplist(path: Path) -> frozenset[str]:
         if not isinstance(values, list) or not all(
             isinstance(value, str) and value for value in values
         ):
-            raise ValueError(f"{path}: {section} must be a list of non-empty strings")
+            raise ValueError(f"{path}: expected a list of non-empty strings for {section}")
         names.update(values)
     return frozenset(names)
 

@@ -239,7 +239,7 @@ def main(argv: list[str] | None = None) -> int:
     if not args.dry_run and not args.match_words:
         print(
             "Stages 2-3 (lexicon loading, analysis, and reporting) are not implemented. "
-            "Use --dry-run to list Markdown files and count tokens, or --match-words "
+            "Pass --dry-run to list Markdown files and count tokens, or --match-words "
             "to match the local word list.",
             file=sys.stderr,
         )

@@ -31,7 +31,7 @@ def relative(paths: list[Path], root: Path) -> list[str]:
 
 @pytest.fixture
 def repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
-    """A temporary repository with its own copy of the filter directory."""
+    """A temporary repository with an isolated copy of the filter directory."""
     root = tmp_path / "repo"
     tool = root / "filter"
     (tool / "lexer").mkdir(parents=True)

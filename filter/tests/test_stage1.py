@@ -155,6 +155,9 @@ def test_repository_itself(
         if hit["context"] == "import":
             fields.add("suggestion")
             assert hit["suggestion"] == "suggest_rename"
+        if "verified" in hit:
+            fields.add("verified")
+            assert hit["verified"] is True
         assert set(hit) == fields
         assert hit["match_type"] in {"exact", "lemma", "stem"}
         if hit["match_type"] == "stem":

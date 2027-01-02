@@ -36,7 +36,7 @@ VAD_DIMENSIONS = ("valence", "arousal", "dominance")
 
 
 def lemma_of(word: str) -> str:
-    """Return the spaCy lemma of a single word, lemmatized on its own."""
+    """Return the spaCy lemma of a single word, lemmatized in isolation."""
     normalized = normalize_apostrophes(word)
     spans = [match.span() for match in WORD_PATTERN.finditer(normalized)]
     if len(spans) != 1:
@@ -270,7 +270,7 @@ def repository_hits(root: Any, entries: list[WordEntry]) -> tuple[list[dict[str,
 def gold_hits(
     items: list[dict[str, Any]], entries: list[WordEntry], lexicons: dict[str, Lexicon]
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """Score gold-corpus hits for each item's target term, grouped by label."""
+    """Score gold-corpus hits for each item's tested term, grouped by label."""
     scored: list[dict[str, Any]] = []
     for item in items:
         hits = [
@@ -293,7 +293,7 @@ def gold_hits(
             for label in labels
         },
     }
-    # Also score each item's target term once, independent of whether it was hit.
+    # Also score each item's tested term once, independent of whether it was hit.
     terms: list[dict[str, Any]] = []
     for item in items:
         key = single_word_key(item["term"])
@@ -381,7 +381,7 @@ def markdown_summary(summary: dict[str, Any]) -> str:
     lines.append("### Gold corpus by label")
     lines.append("")
     lines.append(
-        "| Label | items | hits | hits with VAD | mean V | mean A | mean D | target terms with VAD | term mean V | term mean A | term mean D |"
+        "| Label | items | hits | hits with VAD | mean V | mean A | mean D | tested terms with VAD | term mean V | term mean A | term mean D |"
     )
     lines.append("|---|---|---|---|---|---|---|---|---|---|---|")
     for label, group in gold["by_label"].items():

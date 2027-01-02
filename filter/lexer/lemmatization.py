@@ -18,7 +18,7 @@ _NLP: Any = None
 
 
 def get_nlp() -> Any:
-    """Return the cached spaCy pipeline used for lemmatization."""
+    """Return the cached spaCy pipeline for lemmatization."""
     global _NLP
     if _NLP is None:
         import spacy
@@ -29,10 +29,10 @@ def get_nlp() -> Any:
 
 
 def lemmatize_tokens(text: str, spans: list[tuple[int, int]]) -> list[str]:
-    """Lemmatize regex word tokens with spaCy, using the surrounding text.
+    """Lemmatize regex word tokens with spaCy from the surrounding text.
 
     Each regex token receives the lemma of the spaCy token that covers its
-    start. If no spaCy token covers it, the lowercase token itself is used.
+    start. If no spaCy token covers it, the lowercase token is returned.
     """
     normalized = normalize_apostrophes(text)
     doc = get_nlp()(normalized)

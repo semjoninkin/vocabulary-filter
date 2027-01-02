@@ -52,11 +52,11 @@ def find_cycle(graph: dict[str, set[str]]) -> list[str] | None:
     def visit(node: str) -> list[str] | None:
         state[node] = 1
         stack.append(node)
-        for target in sorted(graph[node]):
-            if state.get(target) == 1:
-                return stack[stack.index(target):] + [target]
-            if state.get(target, 0) == 0:
-                cycle = visit(target)
+        for neighbor in sorted(graph[node]):
+            if state.get(neighbor) == 1:
+                return stack[stack.index(neighbor):] + [neighbor]
+            if state.get(neighbor, 0) == 0:
+                cycle = visit(neighbor)
                 if cycle:
                     return cycle
         stack.pop()
@@ -91,8 +91,8 @@ def main() -> int:
                 problems.append(f"{name} imports lexicon_filter")
 
     for name in sorted(graph):
-        targets = ", ".join(sorted(graph[name])) or "(none)"
-        print(f"{name} -> {targets}")
+        imports = ", ".join(sorted(graph[name])) or "(none)"
+        print(f"{name} -> {imports}")
 
     cycle = find_cycle(graph)
     if cycle:

@@ -4,5 +4,4 @@ TODO
 - Interim source: the Internet Archive snapshot of inqtabs.txt from 2024-07-08 (https://web.archive.org/web/20240708142633/https://inquirer.sites.fas.harvard.edu/inqtabs.txt), pinned by SHA-256 in filter/lexicons.yaml. It is a recent copy and is sufficient for the current stage.
 - General Inquirer terms: the categories may be used for academic research; commercial use needs permission from inquirer@wjh.harvard.edu. The file is downloaded at CI runtime and is not committed to this repository.
 - Ask the General Inquirer maintainers (inquirer@wjh.harvard.edu) when the official site will be restored and confirm that non-commercial research use is within their terms.
-- Model passes in DHARMA.md (candidate proposer only): open-weight models trained from scratch under open licenses, to be added later.
 - Self-scan of filter/: the repository scan excludes filter/ because its word lists and test fixtures contain flagged words by design. Add a scan of the filter's own code and documentation, with the lists and fixtures excluded.

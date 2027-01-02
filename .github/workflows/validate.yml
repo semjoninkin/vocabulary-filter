@@ -25,3 +25,27 @@ jobs:
                   re.compile(p, re.IGNORECASE)
           print(f"{len(entries)} entries, all patterns compile")
           PY
+      - name: Validate VERSION and CHANGELOG.md
+        run: |
+          set -euo pipefail
+          version="$(cat VERSION)"
+          # Official regular expression from https://semver.org/spec/v2.0.0.html
+          semver='^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$'
+          lines="$(grep -c '' VERSION || true)"
+          if [ "$lines" -ne 1 ] || ! LC_ALL=C grep -qP "$semver" VERSION; then
+            echo "VERSION must contain exactly one line with a valid SemVer 2.0.0 string." >&2
+            exit 1
+          fi
+          found=false
+          headings="$(grep -F -- "## ${version}" CHANGELOG.md || true)"
+          while IFS= read -r heading; do
+            if [ "$heading" = "## ${version}" ] || [[ "$heading" == "## ${version} "* ]]; then
+              found=true
+              break
+            fi
+          done <<< "$headings"
+          if [ "$found" != true ]; then
+            echo "CHANGELOG.md has no '## ${version}' heading for the version in VERSION." >&2
+            exit 1
+          fi
+          echo "VERSION ${version} is valid and has a CHANGELOG.md heading."

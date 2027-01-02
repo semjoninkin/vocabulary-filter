@@ -8,10 +8,11 @@
   ],
   "stage": 1,
   "mode": "words",
-  "markdown_files": 9,
+  "markdown_files": 10,
   "python_files": 0,
   "include_code": false,
   "files": {
+    "CHANGELOG.md": 0,
     "DHARMA.md": 0,
     "README.md": 146,
     "SOURCES.md": 15,
@@ -1934,7 +1935,7 @@
     },
     {
       "file": "README.md",
-      "line": 159,
+      "line": 163,
       "term": "choose",
       "category": "imperative toward the reader",
       "matched": "chosen",

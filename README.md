@@ -154,6 +154,10 @@ The run itself is small: a few hundred thousand words take minutes, at most abou
 - [SOURCES.md](SOURCES.md): external sources and links.
 - [LICENSE](LICENSE): CC0 1.0.
 
+## Versioning
+
+This project follows [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html). [VERSION](VERSION) is the single source of the current version, and [CHANGELOG.md](CHANGELOG.md) records the changes for each version. A release is tagged `vX.Y.Z` on `main` after staging is merged into `main`. While the major version is 0, the interface may still change.
+
 ## Status
 
 Draft. Neither the lexicon filter nor the contextual embedding method has been run yet. The models and the neutral corpus are not chosen yet. Words marked `candidate` are still under discussion. Words marked `cleared` were reviewed and are not a problem; they are listed so that they are not reviewed again.

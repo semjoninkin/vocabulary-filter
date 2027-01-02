@@ -504,7 +504,7 @@ jobs:
           cache-to: type=gha,mode=max
 
       - name: Show built image size
-        run: docker images semantic-filter-env:ci
+        run: docker image ls --format '{{.Repository}}:{{.Tag}} {{.Size}}' semantic-filter-env:ci
 
       - name: Run the filter test suite inside container
         run: |
@@ -541,4 +541,7 @@ jobs:
           if [ "${GITHUB_REF}" = "refs/heads/main" ]; then
             docker tag semantic-filter-env:ci "${image}:latest"
             docker push "${image}:latest"
+            version="$(cat VERSION)"
+            docker tag semantic-filter-env:ci "${image}:${version}"
+            docker push "${image}:${version}"
           fi

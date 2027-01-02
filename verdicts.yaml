@@ -19,13 +19,6 @@ verdicts:
   # --- false_positive: identifier "id" lemmatized to "I" ---
   - term: "I"
     verdict: false_positive
-    reason: Shell variable name lemmatized to the pronoun.
-    source: llm-review
-    date: 2027-01-02
-    file: .github/repo-settings.sh
-
-  - term: "I"
-    verdict: false_positive
     reason: Documentation field name in backticks lemmatized to the pronoun.
     source: llm-review
     date: 2027-01-02
@@ -160,34 +153,6 @@ verdicts:
     file: environment/environment/setup-environment.sh
 
   # --- false_positive: GitHub API fields, required check names, validation errors ---
-  - term: target
-    verdict: false_positive
-    reason: GitHub Rulesets REST API JSON field name.
-    source: llm-review
-    date: 2027-01-02
-    file: .github/repo-settings.sh
-
-  - term: must
-    verdict: false_positive
-    reason: Required GitHub branch protection check name referenced in ruleset script.
-    source: llm-review
-    date: 2027-01-02
-    file: .github/repo-settings.sh
-
-  - term: must
-    verdict: false_positive
-    reason: Required GitHub branch protection workflow job name.
-    source: llm-review
-    date: 2027-01-02
-    file: .github/workflows/main-source-guard.yml
-
-  - term: must
-    verdict: false_positive
-    reason: CI SemVer schema validation error message.
-    source: llm-review
-    date: 2027-01-02
-    file: .github/workflows/validate.yml
-
   - term: use
     verdict: false_positive
     reason: Upstream lexicon license terms summary.

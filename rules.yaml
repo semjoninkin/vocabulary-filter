@@ -127,3 +127,39 @@ rules:
     decision: allow
     reason: Python standard library module listed in stoplist.yaml.
     source: DHARMA.md
+
+  - id: shell-id-var
+    term: "I"
+    scope: config
+    before: '(?:\blocal\s+expected\s+|"\$)'
+    after: '(?:\s+actual\b|")'
+    decision: allow
+    reason: Shell variable name lemmatized to the pronoun.
+    source: criteria.yaml
+
+  - id: github-ruleset-target-branch
+    term: target
+    scope: config
+    before: '^\s*$'
+    after: '^:\s*"branch"'
+    decision: allow
+    reason: GitHub Rulesets REST API JSON field for branch rulesets.
+    source: DHARMA.md
+
+  - id: github-required-check-main-source
+    term: must
+    scope: config
+    before: 'PR into main\s+$'
+    after: '^\s+come from staging'
+    decision: allow
+    reason: Required GitHub branch protection check name.
+    source: DHARMA.md
+
+  - id: ci-version-schema-message
+    term: must
+    scope: config
+    before: 'VERSION\s+$'
+    after: '^\s+contain exactly one line'
+    decision: allow
+    reason: CI SemVer schema validation error message.
+    source: DHARMA.md

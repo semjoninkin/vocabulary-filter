@@ -4,7 +4,7 @@ All notable changes to this project are recorded in this file. Versions follow
 [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html). The current
 version is stored in [VERSION](./VERSION).
 
-## 0.1.0 - 2027-01-02
+## 0.1.0 (unreleased)
 
 First versioned state of the repository.
 

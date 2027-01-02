@@ -13,6 +13,8 @@ FILTER_DIR = Path(__file__).resolve().parent.parent
 REPO_ROOT = FILTER_DIR.parent
 CONFIG = FILTER_DIR / "fixtures" / "config"
 sys.path.insert(0, str(FILTER_DIR))
+EMPTY_RULES = FILTER_DIR / "fixtures" / "empty" / "rules.yaml"
+EMPTY_VERDICTS = FILTER_DIR / "fixtures" / "empty" / "verdicts.yaml"
 
 import lexicon_filter  # noqa: E402
 from content_report import content_only  # noqa: E402
@@ -124,6 +126,8 @@ def test_config_command_line(tmp_path: Path, capsys: pytest.CaptureFixture[str])
             "--repo-root", str(CONFIG),
             "--include-config",
             "--match-words",
+            "--rules", str(EMPTY_RULES),
+            "--verdicts", str(EMPTY_VERDICTS),
             "--out", str(output),
         ]
     )

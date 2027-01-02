@@ -16,6 +16,8 @@ FILTER_DIR = Path(__file__).resolve().parent.parent
 REPO_ROOT = FILTER_DIR.parent
 FIXTURE = FILTER_DIR / "fixtures" / "models" / "models.yaml"
 sys.path.insert(0, str(FILTER_DIR))
+EMPTY_RULES = FILTER_DIR / "fixtures" / "empty" / "rules.yaml"
+EMPTY_VERDICTS = FILTER_DIR / "fixtures" / "empty" / "verdicts.yaml"
 
 import lexicon_filter  # noqa: E402
 from lexer.models import load_models  # noqa: E402
@@ -199,12 +201,12 @@ def test_command_line_runs_model_passes_only_when_requested(
     assert lexicon_filter.main(common + ["--dry-run"]) == 0
     dry = json.loads(out.read_text(encoding="utf-8"))
     assert set(dry) == {"stage", "markdown_files", "tokens"}
-    assert lexicon_filter.main(common + ["--match-words"]) == 0
+    assert lexicon_filter.main(common + ["--match-words", "--rules", str(EMPTY_RULES), "--verdicts", str(EMPTY_VERDICTS)]) == 0
     plain = json.loads(out.read_text(encoding="utf-8"))
     assert all("model" not in hit for hit in plain["hits"])
 
     monkeypatch.setattr(lexicon_filter, "create_transformers_scorer", factory)
-    assert lexicon_filter.main(common + ["--match-words", "--model-passes"]) == 0
+    assert lexicon_filter.main(common + ["--match-words", "--model-passes", "--rules", str(EMPTY_RULES), "--verdicts", str(EMPTY_VERDICTS)]) == 0
     assert factory.created == ["emotion", "toxicity"]
     report = json.loads(out.read_text(encoding="utf-8"))
     assert report["hits"][0]["model"] == {

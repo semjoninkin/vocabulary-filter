@@ -24,14 +24,7 @@
 #     file: example-config.yaml
 #     line: 3
 #
-# expected:
-#   - term: tool
-#     verdict: <undecided>  # Open question: no existing value marks an intended mention.
-#     reason: The word appears as an example of a flagged word in the documentation.
-#     source: llm-review
-#     date: 2027-01-02
-#     file: example-docs.md
-#     line: 3
+# expected: no verdict; an automatic statistical flag (see criteria.yaml).
 #
 # bug:
 #   - term: must

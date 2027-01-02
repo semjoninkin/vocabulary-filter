@@ -21,12 +21,15 @@ buckets:
   expected:
     description: >-
       Intended mentions of flagged words, such as the word lists themselves,
-      documentation examples of the words, quotations, and source titles.
-    resolution: A verdict marking an intended mention; the text stays unchanged.
+      documentation examples, quotations, and source titles.
+    resolution: >-
+      Not a verdict. An automatic statistical flag set by the filter from the
+      dictionaries and the model statistics, without human involvement. The
+      mechanism is not implemented yet.
     verdict: null
     mapping: >-
-      No existing verdict value marks an intended mention. The current values
-      are false_positive and confirmed.
+      Verdicts keep the two values named in DHARMA.md, false_positive and
+      confirmed. The expected flag is separate from the verdict.
 
   bug:
     description: Real wording that the filter exists to catch.
@@ -45,9 +48,10 @@ clean:
     - A bug is closed only after the text is rewritten and a new scan no longer reports it.
 
 decisions:
-  - The expected bucket is not closed with a false_positive verdict; an intended mention is not a false match.
+  - Verdicts have two values, as in DHARMA.md - false_positive and confirmed. There is no verdict value for expected.
+  - The expected bucket is an automatic statistical flag derived from the dictionaries and the model statistics; no person sets it.
   - Every hit always has a bucket; there is no unclassified state.
   - After each published self-scan report, the LLM review is responsible for removing the verdicts of bugs whose text has been rewritten. This is a review task, not an automatic deletion rule.
 
 open_questions:
-  - Which verdict value closes the expected bucket? Proposal for discussion - a separate value, expected, so that the verdict value itself names the bucket (false_positive for noise, expected for expected, confirmed for bug). The bucket then needs no separate field. A new value also changes the verdict values named in DHARMA.md.
+  - Which dictionary and model statistics set the expected flag, and with which thresholds?

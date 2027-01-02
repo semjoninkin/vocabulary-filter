@@ -170,8 +170,11 @@ The run itself is small: a few hundred thousand words take minutes, at most abou
 [criteria.yaml](criteria.yaml) is a draft proposal, pending agreement, for the
 self-scan release criterion. It classifies hits into three buckets: noise
 (false matches), expected (intended mentions of flagged words), and bug
-(wording that requires rewriting). The draft definition of clean requires
-every hit to be in exactly one bucket and no bug to remain open.
+(wording that requires rewriting). Noise and bug are decided by the two
+verdict values, false_positive and confirmed. Expected is not a verdict but an
+automatic statistical flag derived from the dictionaries and the model
+statistics. The draft definition of clean requires every hit to be in exactly
+one bucket and no bug to remain open.
 
 ## Versioning
 

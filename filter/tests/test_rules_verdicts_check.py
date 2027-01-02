@@ -168,7 +168,7 @@ def test_verdict_on_code_config_and_filter_hits_passes(tmp_path: Path) -> None:
 def test_verdict_on_repository_fixture_data_fails(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    """Fixture data of the filter directory stays outside the self-hosting report."""
+    """Fixture data of the filter directory stays outside the self-scan report."""
     verdicts = tmp_path / "verdicts.yaml"
     verdicts.write_text(
         "verdicts:" + NL

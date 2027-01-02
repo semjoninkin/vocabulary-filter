@@ -298,7 +298,7 @@ the repository root.
 ```bash
 python filter/lexicon_filter.py --repo-root . --words words.yaml \
   --include-code --include-config --include-filter --match-words \
-  --out self_hosting_report.json
+  --out self_scan_report.json
 ```
 
 With `--include-filter`, the self-scan covers the filter's own code and
@@ -317,11 +317,11 @@ list of terms, so the self-scan includes it. The excluded directories and the
 excluded file are also left out of the scan of directory and file names.
 Without `--include-filter`, the scan behaves as before.
 
-CI runs this self-hosting scan in a report-only step and uploads the report
+CI runs this self-scan in a report-only step and uploads the report
 and a summary of hits by file type and by file as the
-`repository-self-hosting-scan` artifact. The report is not compared with a
+`repository-self-scan` artifact. The report is not compared with a
 baseline, and hits do not fail CI. The separate **Rules and Verdicts** check
-matches verdict targets against the same self-hosting scan, so verdicts can
+matches verdict targets against the same self-scan, so verdicts can
 refer to hits in Markdown, code, configuration, and `filter/`.
 
 ## Python source

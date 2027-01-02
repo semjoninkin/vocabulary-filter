@@ -347,15 +347,15 @@ jobs:
           path: ${{ runner.temp }}/soft-self-scan/
           if-no-files-found: error
 
-      - name: Report self-hosting scan of the repository and filter directory
+      - name: Report self-scan of the repository and filter directory
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/self-hosting-scan"
-          report="$RUNNER_TEMP/self-hosting-scan/self-hosting-report.json"
+          mkdir -p "$RUNNER_TEMP/self-scan"
+          report="$RUNNER_TEMP/self-scan/self-scan-report.json"
           python filter/lexicon_filter.py --repo-root . --words words.yaml \
             --include-code --include-config --include-filter --match-words --out "$report" \
-            > "$RUNNER_TEMP/self-hosting-scan/scan-log.txt"
-          python - "$report" "$RUNNER_TEMP/self-hosting-scan/summary.json" <<'PY'
+            > "$RUNNER_TEMP/self-scan/scan-log.txt"
+          python - "$report" "$RUNNER_TEMP/self-scan/summary.json" <<'PY'
           import json
           import sys
           from collections import Counter
@@ -394,19 +394,19 @@ jobs:
           }
           text = json.dumps(summary, indent=2, ensure_ascii=False)
           Path(sys.argv[2]).write_text(text + chr(10), encoding="utf-8")
-          print(f"Self-hosting scan hits: {summary['hit_count']}")
+          print(f"Self-scan hits: {summary['hit_count']}")
           for name, count in summary["hits_by_group"].items():
               print(f"  {name}: {count}")
           print(f"  inside filter/: {summary['hits_inside_filter']}")
           print(text)
           PY
 
-      - name: Upload self-hosting scan report
+      - name: Upload self-scan report
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: repository-self-hosting-scan
-          path: ${{ runner.temp }}/self-hosting-scan/
+          name: repository-self-scan
+          path: ${{ runner.temp }}/self-scan/
           if-no-files-found: error
 
       - name: Evaluate gold corpus

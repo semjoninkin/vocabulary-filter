@@ -116,7 +116,11 @@ def test_valid_rules_and_verdicts_pass(tmp_path: Path) -> None:
             "verdicts:" + NL + verdict(scope="    context: code_block" + NL),
             "no current hit matches",
         ),
-        ("rules: []" + NL, "verdicts:" + NL + verdict(term="resource"), "no current hit matches"),
+        (
+            "rules: []" + NL,
+            "verdicts:" + NL + verdict(term="resource", scope="    file: notes.md" + NL),
+            "no current hit matches",
+        ),
     ],
 )
 def test_invalid_entries_fail(

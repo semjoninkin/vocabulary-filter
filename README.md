@@ -176,6 +176,18 @@ neither a bucket nor a verdict but an automatic statistical flag derived from
 the dictionaries and the model statistics. The draft definition of clean
 requires every hit to be in exactly one bucket and no violation to remain open.
 
+## Self-scan rounds
+
+[self-scan.yaml](self-scan.yaml) is a draft proposal, pending agreement, for
+repeating the self-scan in rounds. A round is one complete self-scan that runs
+all six passes of [passes.yaml](passes.yaml); the passes are the stages of a
+single filter run, and a round is not a pass. In each round, an LLM review
+assigns every hit to a bucket of [criteria.yaml](criteria.yaml) and records a
+false_positive or confirmed verdict, or resolves a false match with an allow
+rule. The text of every violation is then rewritten, and the next round scans
+again. The rounds stop when, in the final round, no false_positive hit is left
+without a verdict or an allow rule, and no violation is open.
+
 ## Versioning
 
 This project follows [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html). [VERSION](VERSION) is the single source of the current version, and [CHANGELOG.md](CHANGELOG.md) records the changes for each version. A release is tagged `vX.Y.Z` on `main` after staging is merged into `main`. While the major version is 0, the interface may still change.

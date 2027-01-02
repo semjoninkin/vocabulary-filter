@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: CC0-1.0
+# Draft proposal, pending agreement.
+# Rounds of the repository self-scan (see DHARMA.md and criteria.yaml).
+# This file is documentation only: the filter and CI do not read or enforce it.
+#
+# A round is one complete self-scan of the repository, including filter/.
+# The six passes in passes.yaml (lexical, dictionary, cleanup_before, model,
+# cleanup_after, verification) are the stages of a single filter run. Every
+# round runs all six passes; a round is not a pass.
+
+status: draft
+
+round:
+  scan: >-
+    Run the filter on the repository with --include-code --include-config
+    --include-filter --match-words, so that all six passes of passes.yaml run.
+  review: >-
+    An LLM review decides every hit of the report. It assigns each hit to a
+    bucket of criteria.yaml and records the decision in verdicts.yaml:
+    false_positive for a false match of the scanner, confirmed for a
+    violation. A false match may instead be resolved by an allow rule in
+    rules.yaml.
+  rules: >-
+    Verdicts and rules may be corrected during the review discussion, before
+    the next round starts.
+  rewrite: >-
+    The text of every violation is rewritten. After each published report,
+    the LLM review removes the verdicts of violations whose text was
+    rewritten.
+  next: The next round scans the repository again.
+
+stop:
+  condition: >-
+    In the final round, no false_positive hit is left without a false_positive
+    verdict or an allow rule, and no violation is open.
+  notes:
+    - The raw report of the final round may still contain hits; each of them is resolved as above.
+    - The expected flag and a clean check in CI are not part of this draft.
+
+open_questions:
+  - Is there a maximum number of rounds?

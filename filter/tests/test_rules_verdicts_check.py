@@ -130,7 +130,9 @@ def test_invalid_entries_fail(
     assert message in capsys.readouterr().err
 
 
-def test_verdict_without_source_fails(tmp_path: Path) -> None:
+def test_verdict_without_source_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
     body = (
         "verdicts:" + NL
         + "  - term: use" + NL

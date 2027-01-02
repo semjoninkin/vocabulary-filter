@@ -28,3 +28,5 @@ First versioned state of the repository.
 - Draft self-scan criteria in `criteria.yaml`: false_positive and violation
   buckets, and an automatic expected flag.
 - Draft self-scan rounds in `self-scan.yaml`: the round and the stop condition.
+- Self-scan round 1: initial allow rules in `rules.yaml`, LLM review verdicts in
+  `verdicts.yaml`, and rewritten prose and configuration comments.

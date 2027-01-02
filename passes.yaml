@@ -4,7 +4,7 @@
 # kind selects the implementation from the registry in filter/lexer/strategy.py.
 # The same kind may appear more than once, with distinct names.
 # status: implemented = the pass runs as part of --match-words;
-#         separate = the pass has its own command and does not change the word report;
+#         separate = the pass runs via a separate command and does not change the word report;
 #         placeholder = no implementation exists yet, and the pass does nothing.
 # The model pass expands into one sub-pass per selected entry of models.yaml
 # whose runs_in names this pass, in the order of models.yaml.

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: CC0-1.0
 # Cleanup rules of the dharma filter (see DHARMA.md and filter/README.md).
-# The list is empty until rules are agreed. Each rule is a mapping:
+# Each rule is a mapping:
 #   - id: unique name of the rule
 #     term: canonical entry from words.yaml
 #     scope: code | prose | config | any
@@ -11,4 +11,155 @@
 #     source: key from SOURCES.md, or a reference to the canon
 #     retired: optional date (YYYY-MM-DD); a retired rule is kept for history and ignored
 # The outcome is recorded in the report only; hit statuses do not change.
-rules: []
+rules:
+  - id: gha-uses-directive
+    term: use
+    scope: config
+    before: '^\s*-?\s*$'
+    after: '^:'
+    decision: allow
+    reason: GitHub Actions workflow syntax keyword for referencing an action.
+    source: DHARMA.md
+
+  - id: dockerfile-user-directive
+    term: user
+    scope: config
+    before: '^\s*$'
+    after: '^\s+\S+'
+    decision: allow
+    reason: Dockerfile instruction setting the container account.
+    source: README.md
+
+  - id: os-non-root-user
+    term: user
+    scope: any
+    before: '(?i)\bnon-root\s+$'
+    decision: allow
+    reason: Operating-system account terminology permitted by README.md.
+    source: README.md
+
+  - id: os-user-group-ids
+    term: user
+    scope: any
+    after: '(?i)^\s+and\s+group\s+ids\b'
+    decision: allow
+    reason: Operating-system account numeric identifiers permitted by README.md.
+    source: README.md
+
+  - id: http-user-agent
+    term: user
+    scope: code
+    after: '^-Agent\b'
+    decision: allow
+    reason: Standard HTTP request header name.
+    source: README.md
+
+  - id: version-control-term
+    term: control
+    scope: any
+    before: '(?i)\bversion\s+$'
+    decision: allow
+    reason: Established software engineering phrase for revision tracking.
+    source: words.yaml
+
+  - id: statistical-control-fdr
+    term: control
+    scope: prose
+    after: '(?i)^\s+the\s+false\s+discovery\s+rate\b'
+    decision: allow
+    reason: Established statistical terminology from Benjamini-Hochberg multiple testing.
+    source: benjamini-hochberg-1995
+
+  - id: statistical-control-set
+    term: control
+    scope: prose
+    after: '(?i)^\s+set\b'
+    decision: allow
+    reason: Established experimental terminology for a reference benchmark set.
+    source: words.yaml
+
+  - id: python-object-type
+    term: object
+    scope: code
+    before: '(?::|\[|,)\s*$'
+    decision: allow
+    reason: Python built-in base type annotation.
+    source: words.yaml
+
+  - id: github-owner-repo
+    term: ownership
+    scope: config
+    after: '^/REPO\b'
+    decision: allow
+    reason: GitHub repository slug notation.
+    source: DHARMA.md
+
+  - id: yaml-id-key
+    term: "I"
+    scope: config
+    before: '^\s*#?\s*-\s*$'
+    after: '^:'
+    decision: allow
+    reason: YAML mapping key lemmatized to the pronoun.
+    source: criteria.yaml
+
+  - id: locale-en-us
+    term: us
+    scope: any
+    before: '(?i)\ben-$'
+    decision: allow
+    reason: BCP 47 language-region tag in URLs and HTTP headers.
+    source: DHARMA.md
+
+  - id: python-sys-executable
+    term: execute
+    scope: config
+    before: '\bsys\.$'
+    decision: allow
+    reason: Python standard library interpreter path attribute.
+    source: criteria.yaml
+
+  - id: stdlib-resource-module
+    term: resource
+    scope: config
+    before: '^\s*-\s*"$'
+    after: '^"$'
+    decision: allow
+    reason: Python standard library module listed in stoplist.yaml.
+    source: DHARMA.md
+
+  - id: shell-id-var
+    term: "I"
+    scope: config
+    before: '(?:\blocal\s+expected\s+|"\$)'
+    after: '(?:\s+actual\b|")'
+    decision: allow
+    reason: Shell variable name lemmatized to the pronoun.
+    source: criteria.yaml
+
+  - id: github-ruleset-target-branch
+    term: target
+    scope: config
+    before: '^\s*$'
+    after: '^:\s*"branch"'
+    decision: allow
+    reason: GitHub Rulesets REST API JSON field for branch rulesets.
+    source: DHARMA.md
+
+  - id: github-required-check-main-source
+    term: must
+    scope: config
+    before: 'PR into main\s+$'
+    after: '^\s+come from staging'
+    decision: allow
+    reason: Required GitHub branch protection check name.
+    source: DHARMA.md
+
+  - id: ci-version-schema-message
+    term: must
+    scope: config
+    before: 'VERSION\s+$'
+    after: '^\s+contain exactly one line'
+    decision: allow
+    reason: CI SemVer schema validation error message.
+    source: DHARMA.md

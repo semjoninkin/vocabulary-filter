@@ -3,7 +3,7 @@
 # Semantic Filter Script
 
 This script is intended to analyze Markdown files for linguistic, affective, and
-moral vocabulary. The target corpus is configured later. Corpus texts are
+moral vocabulary. The corpus under review is configured later. Corpus texts are
 read-only input and remain unchanged.
 
 ## Analysis sources
@@ -130,7 +130,7 @@ applied. It changes every `flagged` hit to `needs_review`: hits in Markdown
 text, in Python source, in configuration files (YAML, shell, Dockerfile), in
 file and directory names (`context: path`), and in soft-mode files of
 unsupported types. The status value `flagged` remains part of the report
-schema for later use, but it is temporarily unused: no report hit has it.
+schema for future stages, but it is temporarily inactive: no report hit has it.
 Soft-mode hits keep their `mode: soft`
 and `warning` fields. The existing rules are unchanged: stem-only matches and
 entries with a `keep` field stay `needs_review`, and a recorded decision in
@@ -141,13 +141,13 @@ are still skipped in soft mode.
 
 `passes.yaml` in the repository root defines the passes of the filter. It is a
 mapping with one key, `passes`. Each pass has `order` (a unique positive
-integer), `name` (unique), `kind`, and `status`. The order of execution is the
+integer), `name` (unique), `kind`, and `status`. The run order is the
 order number, not the position in the file and not anything written in Python.
 
 | Order | Name | Kind | Status | Existing component |
 | --- | --- | --- | --- | --- |
 | 1 | `lexical` | `lexical` | `implemented` | Word matching against `words.yaml`, which produces the hits |
-| 2 | `dictionary` | `dictionary` | `separate` | Stage 2 dictionary scoring, `filter/score_dictionaries.py`, which writes its own files and does not change the word report |
+| 2 | `dictionary` | `dictionary` | `separate` | Stage 2 dictionary scoring, `filter/score_dictionaries.py`, which writes separate output files and does not change the word report |
 | 3 | `cleanup_before` | `cleanup` | `implemented` | Deterministic rules of `rules.yaml`, recorded before the model pass |
 | 4 | `model` | `model` | `implemented` | Model passes; one sub-pass per selected entry of `models.yaml` whose `runs_in` is `model`, in file order |
 | 5 | `cleanup_after` | `cleanup` | `implemented` | The same cleanup rules, recorded after the model pass |
@@ -198,7 +198,7 @@ rule says `allow`, the outcome is `allow`. The checks are literal: no model
 and no part-of-speech analysis take part.
 
 The cleanup kind runs twice, as `cleanup_before` and `cleanup_after`. Each
-records its outcome on the hit under its own name:
+records its outcome on the hit under the pass name:
 `cleanup_before: {decision: allow|deny, rules: [ids]}` and
 `cleanup_after: {decision: allow|deny, rules: [ids]}`, where `rules` lists the
 ids of the rules that gave the decision, in file order. A hit that no rule
@@ -290,7 +290,7 @@ pass. Tests give it a synthetic scorer.
 
 By default the scan excludes the `filter/` directory, including its code,
 documentation, fixtures, and baselines. The option `--include-filter` opts in
-to scanning `filter/` itself, so that the filter can check its own repository.
+to scanning `filter/` itself, so that the filter can check the repository that contains it.
 It combines with `--include-code`, `--include-config`, and `--include-soft`,
 and works with `--dry-run` and `--match-words`. Reported paths stay relative to
 the repository root.
@@ -301,7 +301,7 @@ python filter/lexicon_filter.py --repo-root . --words words.yaml \
   --out self_scan_report.json
 ```
 
-With `--include-filter`, the self-scan covers the filter's own code and
+With `--include-filter`, the self-scan covers the filter code and
 documentation: Python files, `filter/README.md`, shell scripts, and YAML
 configuration, according to the file-type options. It leaves out the data that
 contains flagged words by design:
@@ -321,7 +321,7 @@ CI runs this self-scan in a report-only step and uploads the report
 and a summary of hits by file type and by file as the
 `repository-self-scan` artifact. The report is not compared with a
 baseline, and hits do not fail CI. The separate **Rules and Verdicts** check
-matches verdict targets against the same self-scan, so verdicts can
+matches verdict entries against the same self-scan, so verdicts can
 refer to hits in Markdown, code, configuration, and `filter/`.
 
 ## Python source
@@ -393,7 +393,7 @@ between senses to review; its statistical safeguards concern the later
 contextual embedding method. It defines no automatic rule for distinguishing
 those senses. Matches for entries with a `keep` field are therefore
 `needs_review`, and the report includes an explanation. The explicit exclusion
-of mathematical uses of *I* in `words.yaml` still applies.
+of mathematical occurrences of *I* in `words.yaml` still applies.
 
 Git ignores the cache directory and generated reports named `lexicon_report.json`.
 
@@ -454,7 +454,7 @@ Without `--include-soft`, the scan is unchanged.
 - Soft-mode discovery excludes `.git`, the `filter/` directory when scanning this
   repository, cache directories (`.cache`, `__pycache__`, `.pytest_cache`),
   untracked files and directories ignored by Git, and symbolic links to files.
-  The command line also excludes its own output report from soft scanning, so
+  The command line also excludes the output report it writes from soft scanning, so
   a previous report is not read again.
 
 This warning is documented here because the root `README.md` is part of the
@@ -564,13 +564,13 @@ matching, then the report, then the command-line entry point.
 | `filter/lexer/passes.py` | Report hits, registry entries, and a scorer factory | Recorded model-pass outcomes on the hits that at least one pass flags, without changing the hit status |
 | `filter/lexer/inference.py` | A selected model registry entry | A CPU scorer that returns label scores for texts |
 | `filter/lexer/paths.py` | The scan root and excluded directories | Relative file and directory name components with their positions, after exclusions |
-| `filter/lexicon_filter.py` | Command-line arguments | The JSON report file and the printed summary; a thin entry point that re-exports the names used by the tests |
+| `filter/lexicon_filter.py` | Command-line arguments | The JSON report file and the printed summary; a thin entry point that re-exports the names imported by the tests |
 
-Dependencies: `soft` uses `file_types` and `paths`; `file_types` uses only the standard library; `paths` uses only the standard library and Git when available; `tokenization` uses only the standard library; `stemming` uses
-only NLTK; `lemmatization` uses `tokenization`; `stoplist` uses only the
-standard library and PyYAML; `matching` uses `paths`, `tokenization`, `stemming`,
-`lemmatization`, and `stoplist`; `report` uses `file_types`, `soft`, `paths`, `tokenization`, `matching`,
-and `stoplist`; the entry point uses the package. No module imports the
+Dependencies: `soft` imports `file_types` and `paths`; `file_types` depends only on the standard library; `paths` depends only on the standard library and Git when available; `tokenization` depends only on the standard library; `stemming` imports
+only NLTK; `lemmatization` imports `tokenization`; `stoplist` depends only on the
+standard library and PyYAML; `matching` imports `paths`, `tokenization`, `stemming`,
+`lemmatization`, and `stoplist`; `report` imports `file_types`, `soft`, `paths`, `tokenization`, `matching`,
+and `stoplist`; the entry point imports the package. No module imports the
 entry point. `filter/check_import_cycles.py` checks this import graph in CI.
 
 `filter/ci_baselines/` holds the JSON reports produced by CI before this
@@ -586,7 +586,7 @@ from `filter/fixtures/paths/` are compared separately with
 The **Semantic Filter** workflow in
 `.github/workflows/validation-lexicon-filter.yml` runs on pushes to
 `main`, `staging`, and feature branches matching `feat/**`, and on pull requests
-targeting `main` and `staging`. It runs for
+for `main` and `staging`. It runs for
 every changed file, because the self-scan reads file names as well as the
 contents of several file types, and it also supports manual starts.
 It creates the CPU Conda environment `semantic-filter` from `environment/environment/environment.yml`, compiles the script and tests,
@@ -608,12 +608,12 @@ the report and a count summary as the `repository-soft-self-scan` artifact.
 
 Before installing dependencies, compiling the filter, or running its tests,
 the **Validate interpreter with CPython regression tests** step runs
-`bash filter/validate_interpreter.sh`. The script uses `python -m test` on the
+`bash filter/validate_interpreter.sh`. The script runs `python -m test` on the
 same interpreter to run the CPython regression test modules listed in
 `filter/interpreter_tests.txt`, without enabling network tests. A missing test
 suite or a failed regression test fails CI because it indicates a broken
 environment, not a finding in scanned text. Passing shows that the standard
-library parts used by the filter behave according to CPython's own tests on this
+library parts imported by the filter behave according to the CPython test suite on this
 runner and Python version. It does not establish the correctness of the filter,
 which is covered by the 60 tests and the baselines, or the correctness of spaCy
 or NLTK.
@@ -622,14 +622,14 @@ or NLTK.
 
 The labeled corpus is `filter/fixtures/gold/gold.yaml`. Its header states that the labels are a draft written by the assistant and are pending human review. The file is YAML, so it is not counted among the twelve Markdown fixtures and is not part of the default Markdown scan.
 
-Each item has `id`, `text` (one original English sentence), `term` (the `words.yaml` entry it targets), `label`, and `reviewed: false`. An optional `note` records the basis of the label.
+Each item has `id`, `text` (one original English sentence), `term` (the `words.yaml` entry under test), `label`, and `reviewed: false`. An optional `note` records the basis of the label.
 
-- `problematic`: the targeted term carries the unintended instrumental, coercive, or personal meaning described in the root `README.md` and in the entry.
-- `technical`: the targeted term is used in a legitimate technical sense that should not be treated as a problem. The basis is the entry's `keep` field, or the statement in the root `README.md` that scientific terms and quotations stay unchanged.
-- `absent`: the sentence does not contain the targeted term, including near-misses and stemming traps.
+- `problematic`: the tested term carries the unintended instrumental, coercive, or personal meaning described in the root `README.md` and in the entry.
+- `technical`: the tested term appears in a legitimate technical sense that should not be treated as a problem. The basis is the entry's `keep` field, or the statement in the root `README.md` that scientific terms and quotations stay unchanged.
+- `absent`: the sentence does not contain the tested term, including near-misses and stemming traps.
 - `unclear`: the root `README.md` and the entry give no basis to decide. These items are excluded from the metrics and counted separately.
 
-`filter/evaluate_gold.py` runs `match_text` on each sentence with `words.yaml`. A hit counts only when its `term` equals the item's target term.
+`filter/evaluate_gold.py` runs `match_text` on each sentence with `words.yaml`. A hit counts only when its `term` equals the item's tested term.
 
 - TP: `problematic` and at least one hit for that term.
 - FN: `problematic` and no hit for that term.
@@ -638,7 +638,7 @@ Each item has `id`, `text` (one original English sentence), `term` (the `words.y
 
 Precision is TP / (TP + FP), recall is TP / (TP + FN), and F1 is their harmonic mean. A ratio with a zero denominator is reported as null.
 
-Two views are reported. `all_hits` counts every hit for the target term. `flagged_only` counts a hit only when its status is `flagged`; `needs_review` and `reviewed` are treated as not asserted.
+Two views are reported. `all_hits` counts every hit for the tested term. `flagged_only` counts a hit only when its status is `flagged`; `needs_review` and `reviewed` are treated as not asserted.
 
 The breakdown by `match_type` counts an item as a TP or FP for a match type when an asserted hit of that type is present. An item with hits of more than one type is counted under each of those types. FN and TN items have no asserted hit, so they are counted under every match type.
 
@@ -653,7 +653,7 @@ and baselines do not depend on downloading anything.
 Sources, pinned by URL and SHA-256 in `filter/lexicons.yaml`:
 
 - Harvard General Inquirer (Harvard IV-4 categories such as Positiv, Negativ,
-  Power, and Weak). Many categories may be copyrighted, and commercial use of a
+  Power, and Weak). Many categories may be copyrighted, and commercial application of a
   category requires contacting the maintainers. The official host could not be
   reached, so an interim copy is scored: the Internet Archive snapshot of
   `inqtabs.txt` from 2024-07-08, pinned by its SHA-256. `TODO.txt` tracks the
@@ -690,12 +690,12 @@ Outputs are `dictionary_scores.json` and `summary.json` in the
 are report-only and never fail CI.
 
 The scores describe how external dictionaries rate a word out of context. They
-do not decide whether a use is problematic, do not separate technical senses
-from other senses, and do not measure the correctness of the filter. Tests use
+do not decide whether an occurrence is problematic, do not separate technical senses
+from other senses, and do not measure the correctness of the filter. Tests run on
 small synthetic lexicon files in `filter/fixtures/lexicons/` with invented
 words and values.
 
 ## License
 
 This script is released under CC0 1.0 Universal. External lexicons and models
-remain subject to their own licenses.
+remain subject to their respective licenses.

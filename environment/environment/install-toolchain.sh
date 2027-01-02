@@ -102,7 +102,7 @@ printf 'Mode: INSTALL\n'
 sudo apt-get update
 sudo apt-get install -y "${PACKAGES[@]}"
 
-# 3. Smoke test: check --version and exit code for every utility
+# 3. Smoke test: check --version and exit code for every program
 printf '\n=== Toolchain smoke test ===\n'
 FAILURES=0
 for tool in "${TOOLS[@]}"; do

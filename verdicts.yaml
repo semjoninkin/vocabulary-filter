@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: CC0-1.0
 # Verdicts of the verification pass (see DHARMA.md and filter/README.md).
 # The verdicts are produced by an LLM review, not by labeling words one by one.
-# The list is empty until verdicts are produced. Each verdict is a mapping:
+# Each verdict is a mapping:
 #   - term: canonical entry from words.yaml
 #     verdict: false_positive | confirmed
 #     reason: why the verdict decides this way
@@ -12,26 +12,453 @@
 #     context: optional hit context, for example text, code_block, or path
 # A verdict without file, line, and context applies to every hit of the term.
 #
-# Draft examples for the buckets in criteria.yaml (pending agreement).
-# These are illustrations only and are not active verdicts.
-#
-# false_positive:
-#   - term: "I"
-#     verdict: false_positive
-#     reason: The identifier "id" was lemmatized to "I".
-#     source: llm-review
-#     date: 2027-01-02
-#     file: example-config.yaml
-#     line: 3
-#
-# expected: neither a bucket nor a verdict; an automatic statistical flag (see criteria.yaml).
-#
-# violation:
-#   - term: must
-#     verdict: confirmed
-#     reason: The sentence gives a command to the reader; the text is to be rewritten.
-#     source: llm-review
-#     date: 2027-01-02
-#     file: example-docs.md
-#     line: 8
-verdicts: []
+# Round 1 LLM review verdicts (2027-01-02).
+# Intended mentions (expected) are not given verdicts here; expected is an
+# automatic statistical flag not yet implemented (see criteria.yaml).
+verdicts:
+  # --- false_positive: identifier "id" lemmatized to "I" ---
+  - term: "I"
+    verdict: false_positive
+    reason: Documentation field name in backticks lemmatized to the pronoun.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/README.md
+    context: inline_code
+
+  - term: "I"
+    verdict: false_positive
+    reason: Python field name or dict key lemmatized to the pronoun.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/lexer/evaluation.py
+
+  - term: "I"
+    verdict: false_positive
+    reason: Python dataclass field or error message field name lemmatized to the pronoun.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/lexer/lexicons.py
+
+  - term: "I"
+    verdict: false_positive
+    reason: Python schema field name lemmatized to the pronoun.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/lexer/models.py
+
+  - term: "I"
+    verdict: false_positive
+    reason: Python schema field name lemmatized to the pronoun.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/lexer/rules.py
+
+  - term: "I"
+    verdict: false_positive
+    reason: Python dict key lemmatized to the pronoun.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/score_dictionaries.py
+
+  - term: "I"
+    verdict: false_positive
+    reason: Test schema field name lemmatized to the pronoun.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/tests/test_cleanup_rules.py
+
+  - term: "I"
+    verdict: false_positive
+    reason: Test schema field name lemmatized to the pronoun.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/tests/test_gold_evaluation.py
+
+  - term: "I"
+    verdict: false_positive
+    reason: Test schema field name lemmatized to the pronoun.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/tests/test_models.py
+
+  - term: "I"
+    verdict: false_positive
+    reason: Test schema field name lemmatized to the pronoun.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/tests/test_rules_verdicts_check.py
+
+  # --- false_positive: shell script variables, filenames, and stem artefacts ---
+  - term: execute
+    verdict: false_positive
+    reason: Stemmer maps the noun for a binary program to the verb.
+    source: llm-review
+    date: 2027-01-02
+    file: environment/environment/setup-environment.sh
+
+  - term: execute
+    verdict: false_positive
+    reason: Stemmer maps the noun for a binary program to the verb.
+    source: llm-review
+    date: 2027-01-02
+    file: environment/sync-conda-environments.sh
+
+  - term: tool
+    verdict: false_positive
+    reason: Reference to repository script filenames in documentation.
+    source: llm-review
+    date: 2027-01-02
+    file: environment/README.md
+
+  - term: tool
+    verdict: false_positive
+    reason: Reference to repository script filename in documentation.
+    source: llm-review
+    date: 2027-01-02
+    file: environment/environment-cuda/README.md
+
+  - term: tool
+    verdict: false_positive
+    reason: Script filename, usage text, and smoke-test output for GPU diagnostics.
+    source: llm-review
+    date: 2027-01-02
+    file: environment/environment-cuda/install-gpu-tools.sh
+
+  - term: target
+    verdict: false_positive
+    reason: Apt package label in installer preview output.
+    source: llm-review
+    date: 2027-01-02
+    file: environment/environment-cuda/install-gpu-tools.sh
+
+  - term: tool
+    verdict: false_positive
+    reason: Shell array and loop variable names in toolchain installer.
+    source: llm-review
+    date: 2027-01-02
+    file: environment/environment/install-toolchain.sh
+
+  - term: target
+    verdict: false_positive
+    reason: Apt package label in installer preview output.
+    source: llm-review
+    date: 2027-01-02
+    file: environment/environment/install-toolchain.sh
+
+  - term: target
+    verdict: false_positive
+    reason: Awk variable name matching an environment name.
+    source: llm-review
+    date: 2027-01-02
+    file: environment/environment/setup-environment.sh
+
+  # --- false_positive: GitHub API fields, required check names, validation errors ---
+  - term: use
+    verdict: false_positive
+    reason: Upstream lexicon license terms summary.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/lexicons.yaml
+
+  - term: use
+    verdict: false_positive
+    reason: Lexicon parser ValueError message for an unknown category code.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/lexer/lexicons.py
+    line: 261
+
+  - term: must
+    verdict: false_positive
+    reason: Schema validation ValueError message.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/lexer/rules.py
+
+  - term: must
+    verdict: false_positive
+    reason: Schema validation ValueError message.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/lexer/stoplist.py
+
+  - term: must
+    verdict: false_positive
+    reason: Schema validation ValueError message.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/lexer/verdicts.py
+
+  # --- false_positive: Python local variable identifiers ---
+  - term: target
+    verdict: false_positive
+    reason: Python local variable name in import cycle checker.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/check_import_cycles.py
+
+  - term: target
+    verdict: false_positive
+    reason: Python local Path variable name in verdict checker.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/check_rules_verdicts.py
+
+  - term: target
+    verdict: false_positive
+    reason: Python local Path variable name for cache download path.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/lexer/lexicons.py
+
+  - term: target
+    verdict: false_positive
+    reason: Python local variable name in fnmatch helper.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/lexer/paths.py
+
+  - term: target
+    verdict: false_positive
+    reason: Python local Path variable name in output exclusion helper.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/lexer/report.py
+
+  - term: tool
+    verdict: false_positive
+    reason: Python local variable name for the filter directory path.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/lexer/report.py
+    line: 65
+
+  - term: tool
+    verdict: false_positive
+    reason: Python local variable name for the filter directory path.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/lexer/report.py
+    line: 67
+
+  - term: tool
+    verdict: false_positive
+    reason: Python local variable name for the filter directory path.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/lexer/report.py
+    line: 68
+
+  - term: tool
+    verdict: false_positive
+    reason: Python local variable name for the filter directory path.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/lexer/report.py
+    line: 75
+
+  - term: tool
+    verdict: false_positive
+    reason: Python local variable name for the filter directory path.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/lexer/report.py
+    line: 76
+
+  - term: choose
+    verdict: false_positive
+    reason: Python local variable name for the selected verdict.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/lexer/verdicts.py
+
+  - term: target
+    verdict: false_positive
+    reason: Python local Path variable name in soft-mode test helper.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/tests/test_stage1_soft.py
+
+  # --- confirmed: open violations in Python docstrings, comments, and CLI help ---
+  # Scanner code (.py files) is unchanged in Round 1; these remain open for a later round.
+  - term: own
+    verdict: confirmed
+    reason: Possessive phrasing in module docstring; open until Python comments are rewritten.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/check_rules_verdicts.py
+    line: 10
+
+  - term: target
+    verdict: confirmed
+    reason: Conflict metaphor in docstring; open until Python docstrings are rewritten.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/lexer/evaluation.py
+    line: 57
+
+  - term: use
+    verdict: confirmed
+    reason: Instrumental wording in docstrings; open until Python docstrings are rewritten.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/lexer/lemmatization.py
+
+  - term: its own
+    verdict: confirmed
+    reason: Possessive phrase in module docstring; open until Python docstrings are rewritten.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/lexer/paths.py
+    line: 6
+
+  - term: ownership
+    verdict: confirmed
+    reason: Possessive phrase in module docstring; open until Python docstrings are rewritten.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/lexer/paths.py
+    line: 6
+
+  - term: own
+    verdict: confirmed
+    reason: Possessive phrase in module docstring; open until Python docstrings are rewritten.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/lexer/paths.py
+    line: 6
+
+  - term: tool
+    verdict: confirmed
+    reason: Instrumental noun in docstring; open until Python docstrings are rewritten.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/lexer/report.py
+    line: 80
+
+  - term: use
+    verdict: confirmed
+    reason: Instrumental noun in docstring; open until Python docstrings are rewritten.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/lexer/report.py
+    line: 199
+
+  - term: own
+    verdict: confirmed
+    reason: Possessive phrasing in docstring; open until Python docstrings are rewritten.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/lexer/report.py
+    line: 220
+
+  - term: its own
+    verdict: confirmed
+    reason: Possessive phrase in docstring; open until Python docstrings are rewritten.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/lexer/scoring.py
+    line: 39
+
+  - term: ownership
+    verdict: confirmed
+    reason: Possessive phrase in docstring; open until Python docstrings are rewritten.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/lexer/scoring.py
+    line: 39
+
+  - term: own
+    verdict: confirmed
+    reason: Possessive phrase in docstring; open until Python docstrings are rewritten.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/lexer/scoring.py
+    line: 39
+
+  - term: target
+    verdict: confirmed
+    reason: Conflict metaphor in docstring, comment, and table header; open until Python strings are rewritten.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/lexer/scoring.py
+
+  - term: execute
+    verdict: confirmed
+    reason: Programming jargon in module docstring; open until Python docstrings are rewritten.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/lexer/strategy.py
+    line: 11
+
+  - term: its own
+    verdict: confirmed
+    reason: Possessive phrase in docstring; open until Python docstrings are rewritten.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/lexer/strategy.py
+    line: 69
+
+  - term: ownership
+    verdict: confirmed
+    reason: Possessive phrase in docstring; open until Python docstrings are rewritten.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/lexer/strategy.py
+    line: 69
+
+  - term: own
+    verdict: confirmed
+    reason: Possessive phrase in docstring; open until Python docstrings are rewritten.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/lexer/strategy.py
+    line: 69
+
+  - term: use
+    verdict: confirmed
+    reason: Instrumental verb in CLI error text; open until Python CLI text is rewritten.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/lexicon_filter.py
+    line: 242
+
+  - term: use
+    verdict: confirmed
+    reason: Instrumental verb in CLI help text; open until Python CLI text is rewritten.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/score_dictionaries.py
+    line: 63
+
+  - term: use
+    verdict: confirmed
+    reason: Instrumental verb in test module docstring; open until Python docstrings are rewritten.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/tests/test_rules_verdicts_check.py
+    line: 5
+
+  - term: its own
+    verdict: confirmed
+    reason: Possessive phrase in test fixture docstring; open until Python docstrings are rewritten.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/tests/test_self_scan.py
+    line: 34
+
+  - term: ownership
+    verdict: confirmed
+    reason: Possessive phrase in test fixture docstring; open until Python docstrings are rewritten.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/tests/test_self_scan.py
+    line: 34
+
+  - term: own
+    verdict: confirmed
+    reason: Possessive phrase in test fixture docstring; open until Python docstrings are rewritten.
+    source: llm-review
+    date: 2027-01-02
+    file: filter/tests/test_self_scan.py
+    line: 34

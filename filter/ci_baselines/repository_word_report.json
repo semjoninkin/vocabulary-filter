@@ -14,35 +14,35 @@
   "files": {
     "CHANGELOG.md": 0,
     "DHARMA.md": 0,
-    "README.md": 145,
-    "SOURCES.md": 15,
-    "environment/README.md": 5,
+    "README.md": 133,
+    "SOURCES.md": 12,
+    "environment/README.md": 0,
     "environment/environment/tests/README.md": 0,
-    "environment/environment-cuda/README.md": 2,
+    "environment/environment-cuda/README.md": 0,
     "environment/environment-cuda/tests/README.md": 0,
     "environment/environment-metal/README.md": 0,
     "environment/environment-metal/tests/README.md": 0
   },
-  "hit_count": 167,
+  "hit_count": 145,
   "counts_by_status": {
     "flagged": 0,
-    "needs_review": 167,
+    "needs_review": 145,
     "reviewed": 0
   },
   "counts_by_match_type": {
-    "exact": 135,
-    "lemma": 10,
-    "stem": 22
+    "exact": 125,
+    "lemma": 5,
+    "stem": 15
   },
   "notes": [
     "README.md describes technical senses in the keep field and assigns the distinction between technical and other senses to review, but it defines no automatic rule for that distinction. Matches for entries with a keep field are therefore marked needs_review.",
     "Word forms are matched exactly as listed in words.yaml or through its patterns (match_type exact), through spaCy lemmas (match_type lemma), or through NLTK Snowball stems (match_type stem). Precedence is exact > lemma > stem. A match found only through a stem is always needs_review."
   ],
   "counts_by_context": {
-    "text": 157,
-    "code_block": 2,
-    "inline_code": 3,
-    "link": 5,
+    "text": 143,
+    "code_block": 0,
+    "inline_code": 1,
+    "link": 1,
     "heading": 0,
     "code_file": 0,
     "import": 0
@@ -121,19 +121,6 @@
       "matched": "utility",
       "status": "needs_review",
       "keep": null,
-      "context": "text",
-      "match_type": "exact",
-      "decision": null,
-      "review_note": null
-    },
-    {
-      "file": "README.md",
-      "line": 9,
-      "term": "relies",
-      "category": "dependence",
-      "matched": "relies",
-      "status": "needs_review",
-      "keep": "an argument or proof that rests on a source, a theorem or an axiom (relies on the axiom of choice)",
       "context": "text",
       "match_type": "exact",
       "decision": null,
@@ -323,19 +310,6 @@
     },
     {
       "file": "README.md",
-      "line": 34,
-      "term": "target",
-      "category": "harm and conflict",
-      "matched": "target",
-      "status": "needs_review",
-      "keep": "target space or target category of a map",
-      "context": "text",
-      "match_type": "exact",
-      "decision": null,
-      "review_note": null
-    },
-    {
-      "file": "README.md",
       "line": 36,
       "term": "power",
       "category": "control and force",
@@ -388,59 +362,7 @@
     },
     {
       "file": "README.md",
-      "line": 48,
-      "term": "use",
-      "category": "instrumentality",
-      "matched": "used",
-      "status": "needs_review",
-      "keep": null,
-      "context": "text",
-      "match_type": "lemma",
-      "decision": null,
-      "review_note": null
-    },
-    {
-      "file": "README.md",
-      "line": 52,
-      "term": "control",
-      "category": "control and force",
-      "matched": "controls",
-      "status": "needs_review",
-      "keep": "control parameter, control theory",
-      "context": "text",
-      "match_type": "lemma",
-      "decision": null,
-      "review_note": null
-    },
-    {
-      "file": "README.md",
       "line": 53,
-      "term": "control",
-      "category": "control and force",
-      "matched": "control",
-      "status": "needs_review",
-      "keep": "control parameter, control theory",
-      "context": "text",
-      "match_type": "exact",
-      "decision": null,
-      "review_note": null
-    },
-    {
-      "file": "README.md",
-      "line": 56,
-      "term": "control",
-      "category": "control and force",
-      "matched": "Control",
-      "status": "needs_review",
-      "keep": "control parameter, control theory",
-      "context": "text",
-      "match_type": "exact",
-      "decision": null,
-      "review_note": null
-    },
-    {
-      "file": "README.md",
-      "line": 56,
       "term": "control",
       "category": "control and force",
       "matched": "control",
@@ -479,33 +401,7 @@
     },
     {
       "file": "README.md",
-      "line": 66,
-      "term": "user",
-      "category": "instrumentality",
-      "matched": "user",
-      "status": "needs_review",
-      "keep": "operating-system concept and keywords (USER directive, useradd, non-root user, the MAMBA_USER variable)",
-      "context": "text",
-      "match_type": "exact",
-      "decision": null,
-      "review_note": null
-    },
-    {
-      "file": "README.md",
       "line": 67,
-      "term": "user",
-      "category": "instrumentality",
-      "matched": "user",
-      "status": "needs_review",
-      "keep": "operating-system concept and keywords (USER directive, useradd, non-root user, the MAMBA_USER variable)",
-      "context": "text",
-      "match_type": "exact",
-      "decision": null,
-      "review_note": null
-    },
-    {
-      "file": "README.md",
-      "line": 69,
       "term": "user",
       "category": "instrumentality",
       "matched": "user",
@@ -830,45 +726,6 @@
     },
     {
       "file": "README.md",
-      "line": 88,
-      "term": "choose",
-      "category": "imperative toward the reader",
-      "matched": "chosen",
-      "status": "needs_review",
-      "keep": "mathematical sense (a chosen section, vector, gauge, embedding); code identifiers",
-      "context": "text",
-      "match_type": "lemma",
-      "decision": null,
-      "review_note": null
-    },
-    {
-      "file": "README.md",
-      "line": 90,
-      "term": "use",
-      "category": "instrumentality",
-      "matched": "use",
-      "status": "needs_review",
-      "keep": null,
-      "context": "text",
-      "match_type": "exact",
-      "decision": null,
-      "review_note": null
-    },
-    {
-      "file": "README.md",
-      "line": 93,
-      "term": "lies",
-      "category": "ambiguity",
-      "matched": "lies",
-      "status": "needs_review",
-      "keep": "mathematical sense (a point lies in a subspace, the spectrum lies on a line)",
-      "context": "text",
-      "match_type": "exact",
-      "decision": null,
-      "review_note": null
-    },
-    {
-      "file": "README.md",
       "line": 93,
       "term": "its own",
       "category": "ownership",
@@ -968,19 +825,6 @@
       "keep": null,
       "context": "text",
       "match_type": "exact",
-      "decision": null,
-      "review_note": null
-    },
-    {
-      "file": "README.md",
-      "line": 97,
-      "term": "use",
-      "category": "instrumentality",
-      "matched": "used",
-      "status": "needs_review",
-      "keep": null,
-      "context": "text",
-      "match_type": "lemma",
       "decision": null,
       "review_note": null
     },
@@ -2026,32 +1870,6 @@
     },
     {
       "file": "SOURCES.md",
-      "line": 19,
-      "term": "us",
-      "category": "personal voice",
-      "matched": "us",
-      "status": "needs_review",
-      "keep": "quoted text from cited sources",
-      "context": "link",
-      "match_type": "exact",
-      "decision": null,
-      "review_note": null
-    },
-    {
-      "file": "SOURCES.md",
-      "line": 31,
-      "term": "control",
-      "category": "control and force",
-      "matched": "Controlling",
-      "status": "needs_review",
-      "keep": "control parameter, control theory",
-      "context": "text",
-      "match_type": "lemma",
-      "decision": null,
-      "review_note": null
-    },
-    {
-      "file": "SOURCES.md",
       "line": 31,
       "term": "power",
       "category": "control and force",
@@ -2114,19 +1932,239 @@
       "match_type": "exact",
       "decision": null,
       "review_note": null
+    }
+  ],
+  "rejected": [
+    {
+      "file": "README.md",
+      "line": 52,
+      "term": "control",
+      "category": "control and force",
+      "matched": "controls",
+      "status": "needs_review",
+      "keep": "control parameter, control theory",
+      "context": "text",
+      "match_type": "lemma",
+      "file_type": "markdown",
+      "decision": null,
+      "review_note": null,
+      "cleanup_before": {
+        "decision": "allow",
+        "rules": [
+          "statistical-control-fdr"
+        ]
+      },
+      "cleanup_after": {
+        "decision": "allow",
+        "rules": [
+          "statistical-control-fdr"
+        ]
+      },
+      "rejection": {
+        "by": "cleanup_after",
+        "reason": "explicit allow decision of the cleanup_after pass",
+        "rules": [
+          "statistical-control-fdr"
+        ]
+      }
+    },
+    {
+      "file": "README.md",
+      "line": 56,
+      "term": "control",
+      "category": "control and force",
+      "matched": "Control",
+      "status": "needs_review",
+      "keep": "control parameter, control theory",
+      "context": "text",
+      "match_type": "exact",
+      "file_type": "markdown",
+      "decision": null,
+      "review_note": null,
+      "cleanup_before": {
+        "decision": "allow",
+        "rules": [
+          "statistical-control-set"
+        ]
+      },
+      "cleanup_after": {
+        "decision": "allow",
+        "rules": [
+          "statistical-control-set"
+        ]
+      },
+      "rejection": {
+        "by": "cleanup_after",
+        "reason": "explicit allow decision of the cleanup_after pass",
+        "rules": [
+          "statistical-control-set"
+        ]
+      }
+    },
+    {
+      "file": "README.md",
+      "line": 56,
+      "term": "control",
+      "category": "control and force",
+      "matched": "control",
+      "status": "needs_review",
+      "keep": "control parameter, control theory",
+      "context": "text",
+      "match_type": "exact",
+      "file_type": "markdown",
+      "decision": null,
+      "review_note": null,
+      "cleanup_before": {
+        "decision": "allow",
+        "rules": [
+          "statistical-control-set"
+        ]
+      },
+      "cleanup_after": {
+        "decision": "allow",
+        "rules": [
+          "statistical-control-set"
+        ]
+      },
+      "rejection": {
+        "by": "cleanup_after",
+        "reason": "explicit allow decision of the cleanup_after pass",
+        "rules": [
+          "statistical-control-set"
+        ]
+      }
+    },
+    {
+      "file": "README.md",
+      "line": 66,
+      "term": "user",
+      "category": "instrumentality",
+      "matched": "user",
+      "status": "needs_review",
+      "keep": "operating-system concept and keywords (USER directive, useradd, non-root user, the MAMBA_USER variable)",
+      "context": "text",
+      "match_type": "exact",
+      "file_type": "markdown",
+      "decision": null,
+      "review_note": null,
+      "cleanup_before": {
+        "decision": "allow",
+        "rules": [
+          "os-non-root-user"
+        ]
+      },
+      "cleanup_after": {
+        "decision": "allow",
+        "rules": [
+          "os-non-root-user"
+        ]
+      },
+      "rejection": {
+        "by": "cleanup_after",
+        "reason": "explicit allow decision of the cleanup_after pass",
+        "rules": [
+          "os-non-root-user"
+        ]
+      }
+    },
+    {
+      "file": "README.md",
+      "line": 69,
+      "term": "user",
+      "category": "instrumentality",
+      "matched": "user",
+      "status": "needs_review",
+      "keep": "operating-system concept and keywords (USER directive, useradd, non-root user, the MAMBA_USER variable)",
+      "context": "text",
+      "match_type": "exact",
+      "file_type": "markdown",
+      "decision": null,
+      "review_note": null,
+      "cleanup_before": {
+        "decision": "allow",
+        "rules": [
+          "os-user-group-ids"
+        ]
+      },
+      "cleanup_after": {
+        "decision": "allow",
+        "rules": [
+          "os-user-group-ids"
+        ]
+      },
+      "rejection": {
+        "by": "cleanup_after",
+        "reason": "explicit allow decision of the cleanup_after pass",
+        "rules": [
+          "os-user-group-ids"
+        ]
+      }
     },
     {
       "file": "SOURCES.md",
-      "line": 52,
-      "term": "relies",
-      "category": "dependence",
-      "matched": "relies",
+      "line": 19,
+      "term": "us",
+      "category": "personal voice",
+      "matched": "us",
       "status": "needs_review",
-      "keep": "an argument or proof that rests on a source, a theorem or an axiom (relies on the axiom of choice)",
-      "context": "text",
+      "keep": "quoted text from cited sources",
+      "context": "link",
       "match_type": "exact",
+      "file_type": "markdown",
       "decision": null,
-      "review_note": null
+      "review_note": null,
+      "cleanup_before": {
+        "decision": "allow",
+        "rules": [
+          "locale-en-us"
+        ]
+      },
+      "cleanup_after": {
+        "decision": "allow",
+        "rules": [
+          "locale-en-us"
+        ]
+      },
+      "rejection": {
+        "by": "cleanup_after",
+        "reason": "explicit allow decision of the cleanup_after pass",
+        "rules": [
+          "locale-en-us"
+        ]
+      }
+    },
+    {
+      "file": "SOURCES.md",
+      "line": 31,
+      "term": "control",
+      "category": "control and force",
+      "matched": "Controlling",
+      "status": "needs_review",
+      "keep": "control parameter, control theory",
+      "context": "text",
+      "match_type": "lemma",
+      "file_type": "markdown",
+      "decision": null,
+      "review_note": null,
+      "cleanup_before": {
+        "decision": "allow",
+        "rules": [
+          "statistical-control-fdr"
+        ]
+      },
+      "cleanup_after": {
+        "decision": "allow",
+        "rules": [
+          "statistical-control-fdr"
+        ]
+      },
+      "rejection": {
+        "by": "cleanup_after",
+        "reason": "explicit allow decision of the cleanup_after pass",
+        "rules": [
+          "statistical-control-fdr"
+        ]
+      }
     },
     {
       "file": "environment/README.md",
@@ -2138,8 +2176,14 @@
       "keep": null,
       "context": "code_block",
       "match_type": "stem",
+      "file_type": "markdown",
       "decision": null,
-      "review_note": null
+      "review_note": null,
+      "rejection": {
+        "by": "verdict",
+        "reason": "Reference to repository script filenames in documentation.",
+        "source": "llm-review"
+      }
     },
     {
       "file": "environment/README.md",
@@ -2151,8 +2195,14 @@
       "keep": null,
       "context": "inline_code",
       "match_type": "stem",
+      "file_type": "markdown",
       "decision": null,
-      "review_note": null
+      "review_note": null,
+      "rejection": {
+        "by": "verdict",
+        "reason": "Reference to repository script filenames in documentation.",
+        "source": "llm-review"
+      }
     },
     {
       "file": "environment/README.md",
@@ -2164,8 +2214,14 @@
       "keep": null,
       "context": "link",
       "match_type": "stem",
+      "file_type": "markdown",
       "decision": null,
-      "review_note": null
+      "review_note": null,
+      "rejection": {
+        "by": "verdict",
+        "reason": "Reference to repository script filenames in documentation.",
+        "source": "llm-review"
+      }
     },
     {
       "file": "environment/README.md",
@@ -2177,8 +2233,14 @@
       "keep": null,
       "context": "inline_code",
       "match_type": "stem",
+      "file_type": "markdown",
       "decision": null,
-      "review_note": null
+      "review_note": null,
+      "rejection": {
+        "by": "verdict",
+        "reason": "Reference to repository script filenames in documentation.",
+        "source": "llm-review"
+      }
     },
     {
       "file": "environment/README.md",
@@ -2190,8 +2252,14 @@
       "keep": null,
       "context": "code_block",
       "match_type": "stem",
+      "file_type": "markdown",
       "decision": null,
-      "review_note": null
+      "review_note": null,
+      "rejection": {
+        "by": "verdict",
+        "reason": "Reference to repository script filenames in documentation.",
+        "source": "llm-review"
+      }
     },
     {
       "file": "environment/environment-cuda/README.md",
@@ -2203,8 +2271,14 @@
       "keep": null,
       "context": "link",
       "match_type": "stem",
+      "file_type": "markdown",
       "decision": null,
-      "review_note": null
+      "review_note": null,
+      "rejection": {
+        "by": "verdict",
+        "reason": "Reference to repository script filename in documentation.",
+        "source": "llm-review"
+      }
     },
     {
       "file": "environment/environment-cuda/README.md",
@@ -2216,8 +2290,34 @@
       "keep": null,
       "context": "link",
       "match_type": "stem",
+      "file_type": "markdown",
       "decision": null,
-      "review_note": null
+      "review_note": null,
+      "rejection": {
+        "by": "verdict",
+        "reason": "Reference to repository script filename in documentation.",
+        "source": "llm-review"
+      }
+    },
+    {
+      "file": "environment/environment-cuda/install-gpu-tools.sh",
+      "line": null,
+      "term": "tool",
+      "category": "instrumentality",
+      "matched": "tools",
+      "status": "needs_review",
+      "keep": null,
+      "context": "path",
+      "match_type": "lemma",
+      "path_type": "file",
+      "file_type": "shell",
+      "decision": null,
+      "review_note": null,
+      "rejection": {
+        "by": "verdict",
+        "reason": "Script filename, usage text, and smoke-test output for GPU diagnostics.",
+        "source": "llm-review"
+      }
     }
   ]
 }

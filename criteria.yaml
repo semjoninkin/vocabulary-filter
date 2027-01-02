@@ -41,12 +41,13 @@ clean:
   definition: >-
     Every hit of the self-scan is in exactly one bucket, and no bug stays open.
   conditions:
-    - Every reported hit, including hits moved to rejected, has exactly one recorded classification.
-    - Unresolved hits and hits assigned to more than one bucket prevent a clean result.
+    - Every reported hit, including hits moved to rejected, always has exactly one bucket. A hit without a bucket is not an allowed state.
     - A bug is closed only after the text is rewritten and a new scan no longer reports it.
 
+decisions:
+  - The expected bucket is not closed with a false_positive verdict; an intended mention is not a false match.
+  - Every hit always has a bucket; there is no unclassified state.
+  - After each published self-scan report, the LLM review is responsible for removing the verdicts of bugs whose text has been rewritten. This is a review task, not an automatic deletion rule.
+
 open_questions:
-  - Which verdict value marks an intended mention for expected, and does such a hit move to rejected or stay in the report? A new value would also change the verdict values named in DHARMA.md.
-  - Where is the bucket of each hit stored? Verdict entries currently reject unknown fields, and a false_positive verdict carries no separate bucket.
-  - How are unclassified hits, overlapping classifications, and conflicts between a false_positive verdict and a deny rule handled?
-  - Are verdicts removed together with the rewritten text, given that the Rules and Verdicts check rejects verdicts that match no current hit?
+  - Which verdict value closes the expected bucket? Proposal for discussion - a separate value, expected, so that the verdict value itself names the bucket (false_positive for noise, expected for expected, confirmed for bug). The bucket then needs no separate field. A new value also changes the verdict values named in DHARMA.md.

@@ -7,10 +7,11 @@
 status: draft
 
 buckets:
-  noise:
+  false_positive:
     description: >-
-      False matches, such as technical senses, identifiers, or lemma artefacts
-      like "id" mapped to "I", and "executable" or "target" in scripts.
+      False matches of the scanner, such as technical senses, identifiers, or
+      lemma artefacts like "id" mapped to "I", and "executable" or "target" in
+      scripts.
     resolution: A false_positive verdict or an allow rule in rules.yaml.
     verdict: false_positive
     mapping: >-
@@ -18,40 +19,43 @@ buckets:
       verdict, or for an allow decision of cleanup_after when no confirmed
       verdict applies.
 
+  violation:
+    description: >-
+      Real findings: the filter is right, and the wording is what the filter
+      exists to catch.
+    resolution: A confirmed verdict, followed by rewriting the text.
+    verdict: confirmed
+    mapping: >-
+      The verification pass keeps the hit in the report and marks it
+      verified. The violation remains open until the text is rewritten.
+
+flags:
   expected:
     description: >-
       Intended mentions of flagged words, such as the word lists themselves,
       documentation examples, quotations, and source titles.
     resolution: >-
-      Not a verdict. An automatic statistical flag set by the filter from the
-      dictionaries and the model statistics, without human involvement. The
-      mechanism is not implemented yet.
-    verdict: null
+      Neither a bucket nor a verdict. An automatic statistical flag set by the
+      filter from the dictionaries and the model statistics, without human
+      involvement. The mechanism is not implemented yet.
     mapping: >-
-      Verdicts keep the two values named in DHARMA.md, false_positive and
-      confirmed. The expected flag is separate from the verdict.
-
-  bug:
-    description: Real wording that the filter exists to catch.
-    resolution: A confirmed verdict, followed by rewriting the text.
-    verdict: confirmed
-    mapping: >-
-      The verification pass keeps the hit in the report and marks it
-      verified. The bug remains open until the text is rewritten.
+      The flag is separate from the bucket and the verdict and does not
+      replace them.
 
 clean:
   status: draft
   definition: >-
-    Every hit of the self-scan is in exactly one bucket, and no bug stays open.
+    Every hit of the self-scan is in exactly one bucket, and no violation
+    stays open.
   conditions:
     - Every reported hit, including hits moved to rejected, always has exactly one bucket. A hit without a bucket is not an allowed state.
-    - A bug is closed only after the text is rewritten and a new scan no longer reports it.
+    - A violation is closed only after the text is rewritten and a new scan no longer reports it.
 
 decisions:
-  - Verdicts have two values, as in DHARMA.md - false_positive and confirmed. There is no verdict value for expected.
-  - The expected bucket is an automatic statistical flag derived from the dictionaries and the model statistics; no person sets it.
+  - Verdicts have two values, as in DHARMA.md - false_positive and confirmed.
+  - There are two buckets, false_positive and violation. Expected is neither a bucket nor a verdict but an automatic statistical flag derived from the dictionaries and the model statistics; no person sets it.
   - Every hit always has a bucket; there is no unclassified state.
-  - After each published self-scan report, the LLM review is responsible for removing the verdicts of bugs whose text has been rewritten. This is a review task, not an automatic deletion rule.
+  - After each published self-scan report, the LLM review is responsible for removing the verdicts of violations whose text has been rewritten. This is a review task, not an automatic deletion rule.
 
 open_questions:
   - Which dictionary and model statistics set the expected flag, and with which thresholds?

@@ -25,4 +25,5 @@ First versioned state of the repository.
 - Opt-in self-scan of the `filter/` directory (`--include-filter`) with a
   report-only self-scan in CI; the rules and verdicts check covers
   code, configuration, and `filter/`.
-- Draft self-scan criteria in `criteria.yaml`: noise, expected and bug.
+- Draft self-scan criteria in `criteria.yaml`: false_positive and violation
+  buckets, and an automatic expected flag.

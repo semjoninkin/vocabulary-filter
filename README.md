@@ -168,13 +168,13 @@ The run itself is small: a few hundred thousand words take minutes, at most abou
 ## Self-scan criteria
 
 [criteria.yaml](criteria.yaml) is a draft proposal, pending agreement, for the
-self-scan release criterion. It classifies hits into three buckets: noise
-(false matches), expected (intended mentions of flagged words), and bug
-(wording that requires rewriting). Noise and bug are decided by the two
-verdict values, false_positive and confirmed. Expected is not a verdict but an
-automatic statistical flag derived from the dictionaries and the model
-statistics. The draft definition of clean requires every hit to be in exactly
-one bucket and no bug to remain open.
+self-scan release criterion. It classifies hits into two buckets:
+false_positive (false matches of the scanner) and violation (real findings
+whose wording requires rewriting). The buckets follow the two verdict values,
+false_positive and confirmed. Expected (intended mentions of flagged words) is
+neither a bucket nor a verdict but an automatic statistical flag derived from
+the dictionaries and the model statistics. The draft definition of clean
+requires every hit to be in exactly one bucket and no violation to remain open.
 
 ## Versioning
 

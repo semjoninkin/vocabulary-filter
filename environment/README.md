@@ -114,7 +114,7 @@ docker run --rm semantic-filter-env
 docker run --rm -it semantic-filter-env micromamba run -n semantic-filter bash
 ```
 
-GitHub Actions CI builds this image as `semantic-filter-env:ci`, runs the same default command inside the container, scans the built image for verified secrets with TruffleHog, and on `push` publishes it to the GitHub Container Registry under the repository name with the commit SHA as its tag. Only a push to `main` also publishes the image with the `latest` tag and with the version tag read from [VERSION](../VERSION).
+GitHub Actions CI builds this image as `semantic-filter-env:ci`, runs the same default command inside the container, scans the built image for verified secrets with TruffleHog, and on `push` publishes it to the GitHub Container Registry under the repository name with the commit SHA as its tag. Only a push to `main` also publishes the image with the `latest` tag and with the version tag read from [VERSION](../VERSION). A pushed Git tag `vX.Y.Z` that matches VERSION publishes the image with the version tag and the `stable` tag; a tag that does not match VERSION fails the job.
 
 ### CUDA Docker image
 

@@ -10,8 +10,10 @@ checks. Otherwise exit status 1 with one message per problem.
 The schema checks are those of the filter's own loaders: unique rule ids,
 known fields and values, and terms that are entries of words.yaml. In
 addition, the file of every verdict exists under the repository root, and
-every verdict matches at least one hit of a fresh repository word report
-built without rules and verdicts. Depends on the standard library, PyYAML,
+every verdict matches at least one hit of a fresh self-hosting word report
+built without rules and verdicts. That report covers the Markdown files, the
+Python files, the configuration files (YAML, shell, Dockerfiles), and the
+filter directory itself, except the self-scan data exclusions. Depends on the standard library, PyYAML,
 and the filter modules.
 """
 
@@ -49,8 +51,19 @@ def count_entries(path: Path, key: str) -> int:
 
 
 def fresh_hits(root: Path, words_path: Path) -> list[dict]:
-    """Return the hits of a repository word report without rules and verdicts."""
-    report = build_words_report(root, load_words(words_path), rules_path=EMPTY_RULES)
+    """Return the hits of a self-hosting word report without rules and verdicts.
+
+    The report covers Markdown, Python, and configuration files, and the
+    filter directory itself.
+    """
+    report = build_words_report(
+        root,
+        load_words(words_path),
+        include_code=True,
+        include_config=True,
+        include_filter=True,
+        rules_path=EMPTY_RULES,
+    )
     return list(report["hits"])
 
 

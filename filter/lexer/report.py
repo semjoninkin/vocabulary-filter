@@ -44,27 +44,61 @@ PIPELINE = (
 MATCH_TYPES = ("exact", "lemma", "stem")
 STATUSES = ("flagged", "needs_review", "reviewed")
 DEFAULT_REVIEWS_PATH = Path(__file__).resolve().parent.parent / "reviews.yaml"
+# Data inside the filter directory that contains flagged words by design. The
+# opt-in self-scan (--include-filter) leaves these out: the fixtures, the CI
+# baselines, and the review baseline, which records terms of reviewed hits.
+SELF_SCAN_EXCLUDED_DIRECTORIES = ("fixtures", "ci_baselines")
+SELF_SCAN_EXCLUDED_FILES = ("reviews.yaml",)
 
 
-def find_markdown_files(root: Path) -> list[Path]:
+def tool_directory() -> Path:
+    """Return the filter directory, which the default scan excludes."""
+    return Path(__file__).resolve().parent.parent
+
+
+def excluded_directories(include_filter: bool = False) -> tuple[Path, ...]:
+    """Return the directories that discovery skips.
+
+    By default the whole filter directory is skipped. With include_filter, the
+    filter directory is scanned, except its data directories.
+    """
+    tool = tool_directory()
+    if not include_filter:
+        return (tool,)
+    return tuple(tool / name for name in SELF_SCAN_EXCLUDED_DIRECTORIES)
+
+
+def excluded_files(include_filter: bool = False) -> frozenset[Path]:
+    """Return the files that discovery skips; only the self-scan skips files."""
+    if not include_filter:
+        return frozenset()
+    tool = tool_directory()
+    return frozenset((tool / name).resolve() for name in SELF_SCAN_EXCLUDED_FILES)
+
+
+def find_markdown_files(root: Path, include_filter: bool = False) -> list[Path]:
     """Return sorted Markdown files under root, excluding .git and this tool.
 
     The directory containing this script is excluded, including its fixtures.
     When the fixtures directory itself is the root, its Markdown files are
-    discovered.
+    discovered. With include_filter, the filter directory is scanned, except
+    the self-scan data exclusions.
     """
     root = Path(root)
-    excluded = Path(__file__).resolve().parent.parent
+    excluded = {directory.resolve() for directory in excluded_directories(include_filter)}
+    excluded_file_paths = excluded_files(include_filter)
     found: list[Path] = []
     for current, directories, files in os.walk(root):
         directory = Path(current)
         directories[:] = [
             name
             for name in directories
-            if name != ".git" and (directory / name).resolve() != excluded
+            if name != ".git" and (directory / name).resolve() not in excluded
         ]
         for name in files:
             path = directory / name
+            if path.resolve() in excluded_file_paths:
+                continue
             if name.endswith(".md") and path.is_file():
                 found.append(path)
     return sorted(found)
@@ -75,27 +109,34 @@ def find_scan_files(
     include_code: bool = False,
     include_config: bool = False,
     include_soft: bool = False,
+    include_filter: bool = False,
 ) -> list[Path]:
     """Return sorted files to scan: Markdown, plus optional file types.
 
     The exclusions are the same as for find_markdown_files.
     """
     root = Path(root)
-    found = find_markdown_files(root)
-    excluded = Path(__file__).resolve().parent.parent
+    found = find_markdown_files(root, include_filter)
+    skipped = excluded_directories(include_filter)
+    excluded = {directory.resolve() for directory in skipped}
+    excluded_file_paths = excluded_files(include_filter)
     if not include_code and not include_config:
         if include_soft:
-            return sorted(found + find_soft_files(root, (excluded,)))
+            return sorted(
+                found + find_soft_files(root, skipped, excluded_file_paths)
+            )
         return found
     for current, directories, files in os.walk(root):
         directory = Path(current)
         directories[:] = [
             name
             for name in directories
-            if name != ".git" and (directory / name).resolve() != excluded
+            if name != ".git" and (directory / name).resolve() not in excluded
         ]
         for name in files:
             path = directory / name
+            if path.resolve() in excluded_file_paths:
+                continue
             file_type = detect_file_type(name)
             if path.is_file() and (
                 (include_code and file_type == "python")
@@ -103,7 +144,7 @@ def find_scan_files(
             ):
                 found.append(path)
     if include_soft:
-        found.extend(find_soft_files(root, (excluded,)))
+        found.extend(find_soft_files(root, skipped, excluded_file_paths))
     return sorted(found)
 
 
@@ -195,6 +236,7 @@ def build_words_report(
     include_soft: bool = False,
     soft_output: Path | None = None,
     rules_path: Path | None = None,
+    include_filter: bool = False,
 ) -> dict[str, Any]:
     """Match all discovered files and return a stage 1 report."""
     root = Path(root)
@@ -206,7 +248,11 @@ def build_words_report(
         {entry.word for entry in entries},
     )
     files = find_scan_files(
-        root, include_code, include_config=include_config, include_soft=include_soft
+        root,
+        include_code,
+        include_config=include_config,
+        include_soft=include_soft,
+        include_filter=include_filter,
     )
     if include_soft and soft_output is not None:
         files = without_soft_output(files, soft_output)
@@ -241,8 +287,11 @@ def build_words_report(
                 hit["file_type"] = file_type
         file_counts[relative] = len(file_hits)
         hits.extend(file_hits)
-    excluded = Path(__file__).resolve().parent.parent
-    components = find_path_components(root, (excluded,))
+    components = find_path_components(
+        root,
+        excluded_directories(include_filter),
+        excluded_files(include_filter),
+    )
     path_hits = match_path_components(components, entries)
     for hit in path_hits:
         hit["file_type"] = (

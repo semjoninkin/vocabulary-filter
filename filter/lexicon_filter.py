@@ -191,6 +191,14 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Also scan YAML files, shell scripts, and Dockerfiles.",
     )
     parser.add_argument(
+        "--include-filter",
+        action="store_true",
+        help=(
+            "Also scan the filter directory itself (self-scan), except its data: "
+            "filter/fixtures/, filter/ci_baselines/, and filter/reviews.yaml."
+        ),
+    )
+    parser.add_argument(
         "--include-soft",
         action="store_true",
         help="Also scan text and unknown file types in soft mode; results require manual review.",
@@ -257,6 +265,7 @@ def main(argv: list[str] | None = None) -> int:
                 include_code=args.include_code,
                 include_config=args.include_config,
                 include_soft=args.include_soft,
+                include_filter=args.include_filter,
                 soft_output=args.out if args.include_soft else None,
                 stoplist=load_stoplist(args.stoplist),
                 rules_path=args.rules,
@@ -339,6 +348,7 @@ def main(argv: list[str] | None = None) -> int:
         args.include_code,
         include_config=args.include_config,
         include_soft=args.include_soft,
+        include_filter=args.include_filter,
     )
     if args.include_soft:
         files = without_soft_output(files, args.out)

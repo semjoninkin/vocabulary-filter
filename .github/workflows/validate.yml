@@ -33,7 +33,7 @@ jobs:
           semver='^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$'
           lines="$(grep -c '' VERSION || true)"
           if [ "$lines" -ne 1 ] || ! LC_ALL=C grep -qP "$semver" VERSION; then
-            echo "VERSION must contain exactly one line with a valid SemVer 2.0.0 string." >&2
+            echo "VERSION requires exactly one line with a valid SemVer 2.0.0 string." >&2
             exit 1
           fi
           found=false

@@ -73,7 +73,7 @@ if [ "${GPU_DETECTED}" -eq 0 ] && [ -d /sys/bus/pci/devices ]; then
 fi
 
 if [ "${GPU_DETECTED}" -eq 0 ]; then
-  printf 'No NVIDIA GPU detected on this host. Skipping GPU tools installation (exit 0).\n'
+  printf 'No NVIDIA GPU detected on this host. Skipping GPU package installation (exit 0).\n'
   exit 0
 fi
 
@@ -99,9 +99,9 @@ printf 'Host OS: %s (ID=%s)\n' "${OS_PRETTY:-Debian}" "${OS_ID}"
 if [ "${DRY_RUN}" -eq 1 ]; then
   printf 'Mode: DRY-RUN (no system changes will be made)\n\n'
   if dpkg-query -W -f='${Status}\n' "${PACKAGE}" 2>/dev/null | grep -q '^install ok installed$'; then
-    printf 'Target apt package:\n  [INSTALLED] %s\n' "${PACKAGE}"
+    printf 'Selected apt package:\n  [INSTALLED] %s\n' "${PACKAGE}"
   else
-    printf 'Target apt package:\n  [WOULD INSTALL] %s\n' "${PACKAGE}"
+    printf 'Selected apt package:\n  [WOULD INSTALL] %s\n' "${PACKAGE}"
   fi
   printf '\nPlanned commands:\n'
   printf '  sudo apt-get update\n'
@@ -117,7 +117,7 @@ sudo apt-get update
 sudo apt-get install -y "${PACKAGE}"
 
 # 4. Smoke test: run nvidia-smi if installed
-printf '\n=== GPU tools smoke test ===\n'
+printf '\n=== GPU package smoke test ===\n'
 if ! command -v nvidia-smi >/dev/null 2>&1; then
   printf '[FAIL] nvidia-smi not found in PATH after installation.\n' >&2
   exit 1

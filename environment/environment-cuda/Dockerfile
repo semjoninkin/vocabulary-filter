@@ -20,7 +20,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
     PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1
 
-# 1. Install the native build toolchain and utilities needed by micromamba
+# 1. Install the native build toolchain and packages needed by micromamba
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
       gcc \

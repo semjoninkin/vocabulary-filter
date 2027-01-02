@@ -6,7 +6,7 @@ A list of English words that can be technically correct yet carry an unintended 
 
 - Words such as *use*, *tool*, *utilize* and *utility* describe something as a mere means. The list collects such words so that texts can be reviewed against it.
 - The list is not a ban list. Scientific terms, code identifiers, formulas, paper titles and quotations stay unchanged.
-- The review relies on external sources rather than on the judgement of a single reader: no reader is an oracle, and no one can check the whole English dictionary by hand.
+- The review draws on external sources rather than on the judgement of a single reader: no reader is an oracle, and no one can check the whole English dictionary by hand.
 
 ## Background
 
@@ -31,7 +31,7 @@ Full references are in [SOURCES.md](SOURCES.md).
 
 ### 2. Lexicon filter
 
-The text under review contains a finite vocabulary (the first target repository has about 6,100 distinct words of three or more letters). Only these words are passed through annotated lexicons, and only the flagged words are reviewed:
+The text under review contains a finite vocabulary (the first scanned repository has about 6,100 distinct words of three or more letters). Only these words are passed through annotated lexicons, and only the flagged words are reviewed:
 
 - Harvard General Inquirer: category *Means* closely matches instrumental language; also *Power*, *Hostile*.
 - NRC VAD Lexicon: about 20,000 words with a *dominance* score (control and submission).
@@ -45,7 +45,7 @@ Before the method runs, the words are prepared with [NLTK](https://www.nltk.org/
 2. For the candidate words from [words.yaml](words.yaml), measure how far their vector neighbours in the repository texts shift toward subordination and control compared with a neutral corpus.
 3. Set the anomaly threshold statistically, not by eye. For example, a word is flagged when its shift exceeds two standard deviations. Everything below the threshold stays unmarked, and work continues.
 
-[spaCy](https://spacy.io/) (MIT) is used for syntactic parsing and for separating the senses of a word by its context. spaCy computes no contextual vectors itself; BERT or RoBERTa can be plugged in through the spacy-transformers extension. Details are in [SOURCES.md](SOURCES.md).
+[spaCy](https://spacy.io/) (MIT) performs syntactic parsing and separates the senses of a word by its context. spaCy computes no contextual vectors itself; BERT or RoBERTa can be plugged in through the spacy-transformers extension. Details are in [SOURCES.md](SOURCES.md).
 
 #### Safeguards
 
@@ -85,16 +85,16 @@ The list grows during reading of the reviewed texts, before and alongside the au
 1. A reader flags a word or phrase that reads as instrumental, possessive, imperative, personal or ambiguous.
 2. All occurrences in the reviewed repository are counted and a sample is read in context, so that the decision rests on the actual usage rather than on the word alone.
 3. The senses found are separated into established technical terms and other usage. Technical terms go into `keep`.
-4. A neutral replacement is chosen for the other usage and recorded in `note` with an example. The replacement describes the mechanism or the structure, not a substitute label.
+4. A neutral replacement is selected for the other usage and recorded in `note` with an example. The replacement describes the mechanism or the structure, not a substitute label.
 5. The word is recorded with status `candidate`. A word that turns out to carry no problem is recorded with status `cleared`, so that it is not reviewed again.
-6. Words in the explanations of this list are held to the same rules: an explanation does not use a flagged word outside its `keep` senses.
+6. Words in the explanations of this list are held to the same rules: an explanation avoids flagged words outside their `keep` senses.
 7. Changes in the reviewed repository follow in a separate pull request, after review.
 
-Phrases are recorded as single entries when the problem lies in the combination, not in the words, for example "its own" and "our own", while "its" alone is neutral.
+Phrases are recorded as single entries when the problem arises from the combination, not from the words, for example "its own" and "our own", while "its" alone is neutral.
 
 #### Categories
 
-- **instrumentality**: treats something as a means to be used (use, tool, resource, object, user).
+- **instrumentality**: treats something as a mere means (use, tool, resource, object, user).
 - **ownership**: implies possession (own, its own).
 - **fungibility**: treats parts as replaceable without regard to their nature (interchangeable).
 - **control and force**: domination or restriction (force, control, dominant, power, constrain).

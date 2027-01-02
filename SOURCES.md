@@ -49,5 +49,5 @@
 
 ## Syntactic parsing
 
-- `spacy`: [spaCy](https://spacy.io/), Python library for natural language processing by [Explosion](https://explosion.ai/), Berlin. License: MIT. Role: syntactic parsing that complements NLTK. Dependency parsing separates the senses of a word by its grammatical context, for example *force* as a physical force from *force the user* as coercion; this is what the `keep` field in [words.yaml](words.yaml) relies on.
+- `spacy`: [spaCy](https://spacy.io/), Python library for natural language processing by [Explosion](https://explosion.ai/), Berlin. License: MIT. Role: syntactic parsing that complements NLTK. Dependency parsing separates the senses of a word by its grammatical context, for example *force* as a physical force from *force the user* as coercion; this is what the `keep` field in [words.yaml](words.yaml) depends on.
 - spaCy itself computes no contextual vectors. Through the [spacy-transformers](https://github.com/explosion/spacy-transformers) extension, BERT or RoBERTa can be plugged into a spaCy pipeline.

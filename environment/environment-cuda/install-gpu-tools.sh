@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: CC0-1.0
-# Optional manual installer for NVIDIA GPU utilities (nvidia-smi) on Debian hosts.
+# Optional manual installer for NVIDIA GPU CLI programs (nvidia-smi) on Debian hosts.
 # Not called by install-toolchain.sh or sync-conda-environments.sh; exits 0 on CPU-only hosts (safe in CI).
 #
 # Usage:

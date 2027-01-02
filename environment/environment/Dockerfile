@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: CC0-1.0
 # CPU environment built strictly from environment/environment/environment.yml
 # (conda-forge and nodefaults, no pip). Base image and micromamba 2.10.0 match
-# the embeddings CPU image and the micromamba version used by CI.
+# the embeddings CPU image and the micromamba version installed in CI.
 FROM mambaorg/micromamba:2.10.0-debian13-slim
 
 LABEL org.opencontainers.image.title="semantic-filter (environment)" \
@@ -63,7 +63,7 @@ ENV CONTAINER_WORKDIR=${CONTAINER_WORKDIR}
 WORKDIR ${CONTAINER_WORKDIR}
 COPY --chown=$MAMBA_USER:$MAMBA_USER . ./
 
-# 6. Container healthcheck (foundation for blue-green deployment)
+# 6. Container healthcheck (foundation for blue-green rollout)
 HEALTHCHECK --interval=30s --timeout=20s --start-period=10s --retries=3 \
     CMD micromamba run -n semantic-filter python -c "import sys, torch; assert sys.version.split()[0] == '3.12.16'; assert torch.version.cuda is None"
 

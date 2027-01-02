@@ -14,7 +14,7 @@
 #
 # Branches are required to be up to date before merging into staging, but not
 # into main. Requiring this for main would make every staging-to-main merge
-# commit force a staging sync after every release. All required checks still
+# commit require a staging sync after every release. All required checks still
 # gate merges into main.
 #
 # Merge methods are limited per branch with repository rulesets: feature

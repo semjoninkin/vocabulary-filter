@@ -17,7 +17,7 @@ lexicons:
     reason: >-
       Interim source. The official host inquirer.sites.fas.harvard.edu did not
       resolve on the CI runner on 2027-01-01, so the Internet Archive copy of
-      2024-07-08 is used, pinned by its SHA-256 (2,906,024 bytes). Switch back to the
+      2024-07-08 is downloaded, pinned by its SHA-256 (2,906,024 bytes). Switch back to the
       official file once the host is reachable again.
     license: >-
       Distributed by Harvard University for research. The spreadsheet guide

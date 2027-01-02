@@ -540,13 +540,6 @@ jobs:
           image="ghcr.io/${GITHUB_REPOSITORY,,}"
           docker tag semantic-filter-env:ci "${image}:${GITHUB_SHA}"
           docker push "${image}:${GITHUB_SHA}"
-          if [ "${GITHUB_REF}" = "refs/heads/main" ]; then
-            docker tag semantic-filter-env:ci "${image}:latest"
-            docker push "${image}:latest"
-            version="$(cat VERSION)"
-            docker tag semantic-filter-env:ci "${image}:${version}"
-            docker push "${image}:${version}"
-          fi
           if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
             version="$(cat VERSION)"
             if [ "${GITHUB_REF_NAME}" != "v${version}" ]; then

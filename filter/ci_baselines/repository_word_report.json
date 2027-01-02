@@ -14,7 +14,7 @@
   "files": {
     "CHANGELOG.md": 0,
     "DHARMA.md": 0,
-    "README.md": 146,
+    "README.md": 145,
     "SOURCES.md": 15,
     "environment/README.md": 5,
     "environment/environment/tests/README.md": 0,
@@ -23,15 +23,15 @@
     "environment/environment-metal/README.md": 0,
     "environment/environment-metal/tests/README.md": 0
   },
-  "hit_count": 168,
+  "hit_count": 167,
   "counts_by_status": {
     "flagged": 0,
-    "needs_review": 168,
+    "needs_review": 167,
     "reviewed": 0
   },
   "counts_by_match_type": {
     "exact": 135,
-    "lemma": 11,
+    "lemma": 10,
     "stem": 22
   },
   "notes": [
@@ -39,7 +39,7 @@
     "Word forms are matched exactly as listed in words.yaml or through its patterns (match_type exact), through spaCy lemmas (match_type lemma), or through NLTK Snowball stems (match_type stem). Precedence is exact > lemma > stem. A match found only through a stem is always needs_review."
   ],
   "counts_by_context": {
-    "text": 158,
+    "text": 157,
     "code_block": 2,
     "inline_code": 3,
     "link": 5,
@@ -1930,19 +1930,6 @@
       "keep": "dominant eigenvalue, dominant term, dominant weight",
       "context": "text",
       "match_type": "stem",
-      "decision": null,
-      "review_note": null
-    },
-    {
-      "file": "README.md",
-      "line": 163,
-      "term": "choose",
-      "category": "imperative toward the reader",
-      "matched": "chosen",
-      "status": "needs_review",
-      "keep": "mathematical sense (a chosen section, vector, gauge, embedding); code identifiers",
-      "context": "text",
-      "match_type": "lemma",
       "decision": null,
       "review_note": null
     },

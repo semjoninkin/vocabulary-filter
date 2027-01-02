@@ -153,6 +153,17 @@ The run itself is small: a few hundred thousand words take minutes, at most abou
 - [words.yaml](words.yaml): the word list.
 - [SOURCES.md](SOURCES.md): external sources and links.
 - [LICENSE](LICENSE): CC0 1.0.
+- [DHARMA.md](DHARMA.md): design notes of the filter, with the pass order and the canonical rules.
+- [passes.yaml](passes.yaml): the filter passes in the order in which they run.
+- [models.yaml](models.yaml): the registry of the models and the pass of each one.
+- [rules.yaml](rules.yaml): cleanup rules.
+- [verdicts.yaml](verdicts.yaml): verdicts of the verification pass.
+- [stoplist.yaml](stoplist.yaml): Python keywords and standard library module names skipped by the lexicon filter.
+- [VERSION](VERSION): the current version.
+- [CHANGELOG.md](CHANGELOG.md): changes for each version.
+- [TODO.txt](TODO.txt): open items.
+- [filter/](filter/README.md): the filter code, tests and CI baselines.
+- [environment/](environment/README.md): Conda environments for CPU, CUDA, and Metal, and the Docker images.
 
 ## Versioning
 
@@ -160,6 +171,4 @@ This project follows [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.
 
 ## Status
 
-Draft. Neither the lexicon filter nor the contextual embedding method has been run yet. The models and the neutral corpus are not chosen yet. Words marked `candidate` are still under discussion. Words marked `cleared` were reviewed and are not a problem; they are listed so that they are not reviewed again.
-
-- [environment/README.md](environment/README.md): Conda environments for CPU, CUDA, and Metal.
+The lexicon filter and the dictionary scoring run in GitHub Actions CI on every push and pull request. The filter passes are defined in [passes.yaml](passes.yaml), and the model pass reads its models from [models.yaml](models.yaml). The contextual embedding method and the neutral corpus are the next stage. Words marked `candidate` are under discussion. Words marked `cleared` were reviewed and are not a problem; they are listed so that they are not reviewed again.

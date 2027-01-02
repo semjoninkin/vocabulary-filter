@@ -27,3 +27,4 @@ First versioned state of the repository.
   code, configuration, and `filter/`.
 - Draft self-scan criteria in `criteria.yaml`: false_positive and violation
   buckets, and an automatic expected flag.
+- Draft self-scan rounds in `self-scan.yaml`: the round and the stop condition.

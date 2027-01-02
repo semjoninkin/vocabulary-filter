@@ -6,6 +6,8 @@ on:
       - main
       - staging
       - 'feat/**'
+    tags:
+      - 'v*'
   pull_request:
     branches:
       - main
@@ -538,10 +540,14 @@ jobs:
           image="ghcr.io/${GITHUB_REPOSITORY,,}"
           docker tag semantic-filter-env:ci "${image}:${GITHUB_SHA}"
           docker push "${image}:${GITHUB_SHA}"
-          if [ "${GITHUB_REF}" = "refs/heads/main" ]; then
-            docker tag semantic-filter-env:ci "${image}:latest"
-            docker push "${image}:latest"
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
             version="$(cat VERSION)"
+            if [ "${GITHUB_REF_NAME}" != "v${version}" ]; then
+              echo "Tag ${GITHUB_REF_NAME} does not match VERSION ${version}." >&2
+              exit 1
+            fi
             docker tag semantic-filter-env:ci "${image}:${version}"
             docker push "${image}:${version}"
+            docker tag semantic-filter-env:ci "${image}:stable"
+            docker push "${image}:stable"
           fi

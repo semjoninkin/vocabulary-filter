@@ -14,6 +14,8 @@ FILTER_DIR = Path(__file__).resolve().parent.parent
 REPO_ROOT = FILTER_DIR.parent
 CODE = FILTER_DIR / "fixtures" / "code"
 sys.path.insert(0, str(FILTER_DIR))
+EMPTY_RULES = FILTER_DIR / "fixtures" / "empty" / "rules.yaml"
+EMPTY_VERDICTS = FILTER_DIR / "fixtures" / "empty" / "verdicts.yaml"
 
 import lexicon_filter  # noqa: E402
 
@@ -88,6 +90,8 @@ def test_imports_suggest_renaming_without_changing_files(tmp_path: Path) -> None
             "--repo-root", str(CODE),
             "--include-code",
             "--match-words",
+            "--rules", str(EMPTY_RULES),
+            "--verdicts", str(EMPTY_VERDICTS),
             "--out", str(output),
         ]
     )
@@ -121,6 +125,8 @@ def test_custom_stoplist_configuration_is_used(tmp_path: Path) -> None:
                 "--repo-root", str(CODE),
                 "--include-code",
                 "--match-words",
+                "--rules", str(EMPTY_RULES),
+                "--verdicts", str(EMPTY_VERDICTS),
                 "--stoplist", str(config),
                 "--out", str(output),
             ]

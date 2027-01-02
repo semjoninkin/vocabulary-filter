@@ -17,6 +17,8 @@ REPO_ROOT = FILTER_DIR.parent
 RULES = FILTER_DIR / "fixtures" / "rules" / "rules.yaml"
 VERDICTS = FILTER_DIR / "fixtures" / "verdicts" / "verdicts.yaml"
 sys.path.insert(0, str(FILTER_DIR))
+EMPTY_RULES = FILTER_DIR / "fixtures" / "empty" / "rules.yaml"
+EMPTY_VERDICTS = FILTER_DIR / "fixtures" / "empty" / "verdicts.yaml"
 
 import lexicon_filter  # noqa: E402
 from lexer.definitions import load_passes  # noqa: E402
@@ -47,8 +49,10 @@ def run(root: Path, rules: Path, verdicts: Path | None) -> dict:
     return report
 
 
-def test_repository_verdicts_file_is_empty() -> None:
-    assert load_verdicts(REPO_ROOT / "verdicts.yaml", terms()) == []
+def test_repository_verdicts_file_loads_with_a_valid_schema() -> None:
+    # The repository verdicts may be empty or populated; the loader validates them.
+    verdicts = load_verdicts(REPO_ROOT / "verdicts.yaml", terms())
+    assert isinstance(verdicts, list)
 
 
 def test_fixture_verdicts_load() -> None:
@@ -162,7 +166,7 @@ def test_false_positive_verdict_moves_hit_and_confirmed_stays(tmp_path: Path) ->
 def test_empty_verdicts_and_rules_change_nothing(tmp_path: Path) -> None:
     (tmp_path / "notes.md").write_text("use and tool" + NL, encoding="utf-8")
     plain = lexicon_filter.build_words_report(tmp_path, entries())
-    report = run(tmp_path, tmp_path / "absent-rules.yaml", REPO_ROOT / "verdicts.yaml")
+    report = run(tmp_path, tmp_path / "absent-rules.yaml", EMPTY_VERDICTS)
     assert "rejected" not in report
     assert report["hits"] == plain["hits"]
     assert report["hit_count"] == plain["hit_count"]
@@ -179,7 +183,7 @@ def test_command_line_writes_rejected(tmp_path: Path) -> None:
             "--out", str(out),
             "--match-words",
             "--rules", str(RULES),
-            "--verdicts", str(REPO_ROOT / "verdicts.yaml"),
+            "--verdicts", str(EMPTY_VERDICTS),
         ]
     )
     assert result == 0

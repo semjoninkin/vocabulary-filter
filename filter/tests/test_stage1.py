@@ -93,7 +93,8 @@ def test_repository_itself(
     assert result == 0
     report = json.loads(output.read_text(encoding="utf-8"))
 
-    assert set(report) == {
+    # "rejected" is present only when the verification pass rejected hits.
+    assert set(report) - {"rejected"} == {
         "stage",
         "mode",
         "markdown_files",

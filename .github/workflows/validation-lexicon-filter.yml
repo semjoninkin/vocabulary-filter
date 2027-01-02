@@ -92,6 +92,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/filter-artifacts"
           python filter/lexicon_filter.py \
             --repo-root filter/fixtures/code --include-code --match-words \
+            --rules filter/fixtures/empty/rules.yaml --verdicts filter/fixtures/empty/verdicts.yaml \
             --out "$RUNNER_TEMP/filter-artifacts/code_report.json"
 
       - name: Run lexicon filter dry run on this repository
@@ -137,7 +138,7 @@ jobs:
       - name: Check path fixture report
         run: |
           set -euo pipefail
-          python filter/lexicon_filter.py --repo-root filter/fixtures/paths             --out "$RUNNER_TEMP/filter-artifacts/path-fixture-report.json" --match-words
+          python filter/lexicon_filter.py --repo-root filter/fixtures/paths             --out "$RUNNER_TEMP/filter-artifacts/path-fixture-report.json" --match-words --rules filter/fixtures/empty/rules.yaml --verdicts filter/fixtures/empty/verdicts.yaml
           python filter/content_report.py "$RUNNER_TEMP/filter-artifacts/path-fixture-report.json"             "$RUNNER_TEMP/content-reports/path-fixture-content.json"             "$RUNNER_TEMP/filter-artifacts/path-fixture-hits.json"
           diff -u filter/fixtures/paths/expected.json "$RUNNER_TEMP/filter-artifacts/path-fixture-hits.json"
           echo "Path fixture check passed."
@@ -155,6 +156,7 @@ jobs:
           fi
           grep -qx 'Configuration files: 6' "$log"
           python filter/lexicon_filter.py --repo-root filter/fixtures/config --include-config \
+            --rules filter/fixtures/empty/rules.yaml --verdicts filter/fixtures/empty/verdicts.yaml \
             --out "$report" --match-words
           python - "$report" <<'PY'
           import json
@@ -194,6 +196,7 @@ jobs:
             filter/fixtures/soft/image.png "$input/"
           report="$RUNNER_TEMP/filter-artifacts/soft-fixture-report.json"
           python filter/lexicon_filter.py --repo-root "$input" --include-soft \
+            --rules filter/fixtures/empty/rules.yaml --verdicts filter/fixtures/empty/verdicts.yaml \
             --out "$report" --match-words
           python - "$report" <<'PY'
           import json
@@ -373,6 +376,33 @@ jobs:
           name: stage1-tests-and-word-reports
           path: ${{ runner.temp }}/filter-artifacts/
           if-no-files-found: error
+
+  rules-and-verdicts:
+    name: Rules and Verdicts
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -el {0}
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Checkout semantic-filter
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Create the CPU Conda environment
+        uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39
+        with:
+          environment-file: environment/environment/environment.yml
+          micromamba-version: "2.10.0-1"
+          cache-environment: true
+          cache-environment-key: micromamba-environment-validation-lexicon-filter-rules-and-verdicts
+
+      - name: Check rules.yaml and verdicts.yaml
+        run: |
+          set -euo pipefail
+          python filter/check_rules_verdicts.py
 
   dictionary-scoring:
     name: Stage 2 Dictionary Scoring

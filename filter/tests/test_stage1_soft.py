@@ -16,6 +16,8 @@ REPO_ROOT = FILTER_DIR.parent
 SOFT = FILTER_DIR / "fixtures" / "soft"
 CONFIG = FILTER_DIR / "fixtures" / "config"
 sys.path.insert(0, str(FILTER_DIR))
+EMPTY_RULES = FILTER_DIR / "fixtures" / "empty" / "rules.yaml"
+EMPTY_VERDICTS = FILTER_DIR / "fixtures" / "empty" / "verdicts.yaml"
 
 import lexicon_filter  # noqa: E402
 from lexer.soft import SOFT_WARNING  # noqa: E402
@@ -217,7 +219,7 @@ def test_soft_command_line(
     output = soft_copy / "report.json"
     common = ["--repo-root", str(soft_copy), "--include-soft", "--out", str(output)]
 
-    assert lexicon_filter.main(common + ["--match-words"]) == 0
+    assert lexicon_filter.main(common + ["--match-words", "--rules", str(EMPTY_RULES), "--verdicts", str(EMPTY_VERDICTS)]) == 0
     first = output.read_bytes()
     report = json.loads(first)
     assert report["hits"] == expected["hits"]
@@ -227,7 +229,7 @@ def test_soft_command_line(
     assert "Skipped binary files: 1" in printed
 
     # A previous output report inside the scan root is not scanned again.
-    assert lexicon_filter.main(common + ["--match-words"]) == 0
+    assert lexicon_filter.main(common + ["--match-words", "--rules", str(EMPTY_RULES), "--verdicts", str(EMPTY_VERDICTS)]) == 0
     assert output.read_bytes() == first
     capsys.readouterr()
 

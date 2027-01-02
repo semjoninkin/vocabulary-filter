@@ -78,8 +78,10 @@ def apply_passes(report: dict, rules: Path | None) -> None:
     run_passes(definitions, report["hits"], PassContext(rules=loaded))
 
 
-def test_repository_rules_file_loads_and_is_empty() -> None:
-    assert load_rules(REPO_ROOT / "rules.yaml", terms()) == []
+def test_repository_rules_file_loads_with_a_valid_schema() -> None:
+    # The repository rules may be empty or populated; the loader validates them.
+    rules = load_rules(REPO_ROOT / "rules.yaml", terms())
+    assert isinstance(rules, list)
 
 
 def test_fixture_rules_load() -> None:
